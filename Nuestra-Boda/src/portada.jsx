@@ -508,107 +508,107 @@ export default function Portada() {
         </div>
       </motion.div>
 
-      {/* MODAL DE MÚSICA */}
-      <AnimatePresence>
-        {mostrarModal && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-5 backdrop-blur-md"
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.4,
-            }}
-          >
-            <motion.div
-              className="relative w-full max-w-[390px] overflow-hidden bg-[#F8F6F2] px-7 py-10 text-center shadow-[0_30px_100px_rgba(0,0,0,0.4)] sm:px-10"
-              initial={{
-                opacity: 0,
-                y: 30,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-                scale: 0.97,
-              }}
-              transition={{
-                duration: 0.55,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+{/* MODAL DE MÚSICA */}
+<AnimatePresence>
+  {mostrarModal && (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#4E4852] px-5 backdrop-blur-md"
+      initial={{
+        opacity: 0,
+      }}
+      animate={{
+        opacity: 1,
+      }}
+      exit={{
+        opacity: 0,
+      }}
+      transition={{
+        duration: 0.4,
+      }}
+    >
+      <motion.div
+        className="relative w-full max-w-[390px] overflow-hidden bg-[#F5F2ED] px-7 py-10 text-center shadow-[0_30px_100px_rgba(0,0,0,0.4)] sm:px-10"
+        initial={{
+          opacity: 0,
+          y: 30,
+          scale: 0.96,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }}
+        exit={{
+          opacity: 0,
+          y: 20,
+          scale: 0.97,
+        }}
+        transition={{
+          duration: 0.55,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        {/* MARCO INTERIOR */}
+        <div className="pointer-events-none absolute inset-2 border border-[#8E9880]/25" />
+
+        <div className="relative">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#8D78A3]/35 text-[#8D78A3]">
+            <Music2 size={21} strokeWidth={1.4} />
+          </div>
+
+          <p className="mt-6 text-[8px] uppercase tracking-[0.45em] text-[#8E9880]">
+            Bienvenidos
+          </p>
+
+          <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-[#4E4852]">
+            Nuestra invitación
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-[270px] text-sm leading-6 text-[#6F6873]">
+            Elige cómo deseas disfrutar esta
+            experiencia.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                iniciarExperiencia(true)
+              }
+              className="group flex w-full items-center justify-center gap-3 bg-[#8D78A3] px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-white transition duration-300 hover:bg-[#77658B]"
             >
-              {/* MARCO INTERIOR */}
-              <div className="pointer-events-none absolute inset-2 border border-[#4D4A47]/15" />
+              <Volume2
+                size={15}
+                strokeWidth={1.5}
+              />
 
-              <div className="relative">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#4D4A47]/25 text-[#4D4A47]">
-                  <Music2 size={21} strokeWidth={1.4} />
-                </div>
+              Activar sonido
+            </button>
 
-                <p className="mt-6 text-[8px] uppercase tracking-[0.45em] text-[#77716C]">
-                  Bienvenidos
-                </p>
+            <button
+              type="button"
+              onClick={() =>
+                iniciarExperiencia(false)
+              }
+              className="group flex w-full items-center justify-center gap-3 border border-[#8E9880]/45 px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-[#4E4852] transition duration-300 hover:bg-[#8E9880]/10"
+            >
+              <VolumeX
+                size={15}
+                strokeWidth={1.5}
+              />
 
-                <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-[#373431]">
-                  Nuestra invitación
-                </h2>
+              Continuar en silencio
+            </button>
+          </div>
 
-                <p className="mx-auto mt-5 max-w-[270px] text-sm leading-6 text-[#6C6762]">
-                  Elige cómo deseas disfrutar esta
-                  experiencia.
-                </p>
-
-                <div className="mt-8 flex flex-col gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      iniciarExperiencia(true)
-                    }
-                    className="group flex w-full items-center justify-center gap-3 bg-[#3F3B37] px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-white transition duration-300 hover:bg-black"
-                  >
-                    <Volume2
-                      size={15}
-                      strokeWidth={1.5}
-                    />
-
-                    Activar sonido
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      iniciarExperiencia(false)
-                    }
-                    className="group flex w-full items-center justify-center gap-3 border border-[#4D4A47]/35 px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-[#4D4A47] transition duration-300 hover:bg-[#EDE9E3]"
-                  >
-                    <VolumeX
-                      size={15}
-                      strokeWidth={1.5}
-                    />
-
-                    Continuar en silencio
-                  </button>
-                </div>
-
-                <p className="mt-6 font-serif text-sm italic text-[#68625D]">
-                  Georgina & Luis
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <p className="mt-6 font-serif text-sm italic text-[#8D78A3]">
+            Georgina & Luis
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
     </section>
   );
 }

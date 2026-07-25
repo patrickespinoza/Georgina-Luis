@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   Check,
   Heart,
-  Shirt,
   Sparkles,
   UsersRound,
 } from "lucide-react";
@@ -228,13 +227,6 @@ export default function Vestimenta() {
                   alt="Código de vestimenta formal elegante"
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
-
-                {/* SELLO SUPERIOR */}
-                <div className="absolute left-1/2 top-7 -translate-x-1/2">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F5F2ED]/80 bg-[#8E9880]/35 text-[#F5F2ED] shadow-lg backdrop-blur-sm">
-                    <Shirt size={20} strokeWidth={1.25} />
-                  </div>
-                </div>
 
               </div>
             </div>
