@@ -369,13 +369,6 @@ export default function Preguntas() {
         }}
       />
 
-      {/* NÚMERO DECORATIVO */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-4 top-14 -z-10 font-serif text-[9rem] leading-none text-[#8D78A3]/[0.06] sm:right-8 sm:text-[13rem] lg:right-[8%] lg:text-[17rem]"
-      >
-        06
-      </span>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         {/* ENCABEZADO */}
