@@ -340,7 +340,7 @@ export default function NuestraHistoria() {
                     <div>
 
                       <p className="mt-3 max-w-md font-serif text-xl italic leading-relaxed drop-shadow-md sm:text-2xl">
-                        “Georgina & Luis”
+                        “Sti & Luis”
                       </p>
                     </div>
 

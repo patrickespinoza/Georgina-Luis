@@ -211,7 +211,7 @@ export default function AlbumCompartido() {
                 {/* ETIQUETA SUPERIOR */}
                 <div className="absolute left-5 top-5 border border-[#F5F2ED]/65 bg-[#8E9880]/45 px-4 py-3 text-[#F5F2ED] shadow-lg backdrop-blur-md sm:left-8 sm:top-8">
                   <p className="text-[7px] uppercase tracking-[0.4em]">
-                    Georgina & Luis
+                    Sti & Luis
                   </p>
                 </div>
 

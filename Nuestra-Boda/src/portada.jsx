@@ -202,7 +202,7 @@ export default function Portada() {
       {/* FOTOGRAFÍA PARA CELULAR */}
       <motion.img
         src="/portada02.jpg"
-        alt="Fotografía de Georgina y Luis"
+        alt="Fotografía de Sti y Luis"
         className="absolute inset-0 h-full w-full object-cover md:hidden"
         style={{
           objectPosition: posicionImagen.movil,
@@ -231,7 +231,7 @@ export default function Portada() {
       {/* FOTOGRAFÍA PARA TABLET Y MONITOR */}
       <motion.img
         src="/portada02.jpg"
-        alt="Fotografía de Georgina y Luis"
+        alt="Fotografía de Sti y Luis"
         className="absolute inset-0 hidden h-full w-full object-contain md:block bg-[#8E9880]"
         style={{
           objectPosition: posicionImagen.escritorio,
@@ -368,7 +368,7 @@ export default function Portada() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            Georgina
+            Sti
 
             <span className="mx-2 inline-block font-cursiveDancing text-[2.6rem] font-normal tracking-normal sm:mx-3 sm:text-[3.7rem] md:text-[4.5rem] lg:text-[5rem] xl:text-[5.6rem] 2xl:text-[6.2rem]">
               &
@@ -602,7 +602,7 @@ export default function Portada() {
           </div>
 
           <p className="mt-6 font-serif text-sm italic text-[#8D78A3]">
-            Georgina & Luis
+            Sti & Luis
           </p>
         </div>
       </motion.div>
