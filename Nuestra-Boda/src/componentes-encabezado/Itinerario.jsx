@@ -1,3 +1,5 @@
+// ItinerarioPremium.jsx
+
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -5,225 +7,402 @@ import {
   Wine,
   UtensilsCrossed,
   Music2,
+  Clock3,
 } from "lucide-react";
 
+const eventos = [
+  {
+    time: "18:00",
+    period: "HRS",
+    title: "Ceremonia",
+    description:
+      "Ceremonia civil acompañados de nuestras familias y seres queridos.",
+    icon: Gem,
+    background: "#EEF1EA",
+    accent: "#8B947C",
+  },
+  {
+    time: "19:30",
+    period: "HRS",
+    title: "Recepción",
+    description:
+      "Cóctel de bienvenida y un momento para compartir juntos.",
+    icon: Wine,
+    background: "#F0EAF3",
+    accent: "#8971A1",
+  },
+  {
+    time: "21:00",
+    period: "HRS",
+    title: "Cena",
+    description:
+      "Banquete preparado especialmente para celebrar este gran día.",
+    icon: UtensilsCrossed,
+    background: "#F6F3EE",
+    accent: "#8B947C",
+  },
+  {
+    time: "23:00",
+    period: "HRS",
+    title: "Fiesta",
+    description:
+      "Música, baile y una noche llena de recuerdos inolvidables.",
+    icon: Music2,
+    background: "#EDE7F0",
+    accent: "#8971A1",
+  },
+];
+
+const contenedor = {
+  hidden: {
+    opacity: 0,
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const aparecer = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerIzquierda = {
+  hidden: {
+    opacity: 0,
+    x: -45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.95,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerDerecha = {
+  hidden: {
+    opacity: 0,
+    x: 45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.95,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 const ItinerarioPremium = () => {
-  const events = [
-    {
-      time: "18:00",
-      period: "HRS",
-      title: "Ceremonia",
-      description:
-        "Ceremonia civil acompañados de nuestras familias y seres queridos.",
-      icon: Gem,
-    },
-    {
-      time: "19:30",
-      period: "HRS",
-      title: "Recepción",
-      description:
-        "Cóctel de bienvenida y un momento para compartir juntos.",
-      icon: Wine,
-    },
-    {
-      time: "21:00",
-      period: "HRS",
-      title: "Cena",
-      description:
-        "Banquete preparado especialmente para celebrar este gran día.",
-      icon: UtensilsCrossed,
-    },
-    {
-      time: "23:00",
-      period: "HRS",
-      title: "Fiesta",
-      description:
-        "Música, baile y una noche llena de recuerdos inolvidables.",
-      icon: Music2,
-    },
-  ];
-
   return (
-    <section className="relative isolate overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32">
+    <motion.section
+      variants={contenedor}
+      initial="hidden"
+      whileInView="show"
+      viewport={{
+        once: true,
+        amount: 0.12,
+      }}
+      className="relative isolate w-full overflow-hidden bg-[#F8F7F4] px-5 py-24 sm:px-8 md:py-32 lg:px-12"
+    >
       {/* FONDO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(180deg,#FBF9F5_0%,#F2EBE2_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(180deg,#FAF9F7_0%,#F4F2F2_48%,#EDF0E9_100%)]" />
 
-      {/* TEXTURA DE PAPEL */}
+      {/* MANCHA LAVANDA SUPERIOR */}
+      <div className="pointer-events-none absolute -right-44 -top-48 -z-20 h-[430px] w-[430px] rounded-full bg-[#B8A3C8]/24 blur-sm sm:h-[560px] sm:w-[560px]" />
+
+      {/* MANCHA SALVIA INFERIOR */}
+      <div className="pointer-events-none absolute -bottom-52 -left-44 -z-20 h-[470px] w-[470px] rounded-full bg-[#AAB39A]/24 blur-sm sm:h-[620px] sm:w-[620px]" />
+
+      {/* LUCES */}
+      <div className="pointer-events-none absolute left-[20%] top-[10%] -z-20 h-[360px] w-[360px] rounded-full bg-white/80 blur-3xl" />
+
+      <div className="pointer-events-none absolute bottom-[20%] right-[16%] -z-20 h-[360px] w-[360px] rounded-full bg-white/60 blur-3xl" />
+
+      {/* TEXTURA */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.035] mix-blend-multiply"
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E\")",
         }}
       />
 
-      {/* LUCES */}
-      <div className="pointer-events-none absolute -left-32 -top-40 -z-10 h-[430px] w-[430px] rounded-full bg-white/70 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
-
-      {/* BOTÁNICO IZQUIERDO */}
-      <svg
+      {/* PALABRA DECORATIVA */}
+      <p
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 -left-16 h-72 w-60 text-[#9E8E7B]/16 sm:h-96 sm:w-80"
-        viewBox="0 0 250 320"
-        fill="none"
+        className="pointer-events-none absolute -right-20 top-1/2 hidden -translate-y-1/2 rotate-90 font-serif text-[7rem] italic text-[#8971A1]/[0.045] xl:block"
       >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-      </svg>
+        celebración
+      </p>
 
-      {/* BOTÁNICO DERECHO */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-10 h-72 w-60 rotate-180 text-[#9E8E7B]/12 sm:h-96 sm:w-80"
-        viewBox="0 0 250 320"
-        fill="none"
-      >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-      </svg>
-
-      <div className="relative z-10 mx-auto w-full max-w-5xl">
+      <div className="relative mx-auto w-full max-w-6xl">
         {/* ENCABEZADO */}
         <motion.div
-          className="mx-auto flex max-w-2xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+          variants={aparecer}
+          className="mx-auto mb-16 max-w-3xl text-center md:mb-24"
         >
-          <p className="text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]">
+          <div className="flex items-center justify-center gap-4">
+            <span className="h-px w-12 bg-[#8B947C]/60 sm:w-20" />
+
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8971A1]/35 bg-white/40 text-[#8971A1]">
+              <Clock3 size={17} strokeWidth={1.3} />
+            </div>
+
+            <span className="h-px w-12 bg-[#8B947C]/60 sm:w-20" />
+          </div>
+
+          <p className="mt-7 text-[9px] uppercase tracking-[0.5em] text-[#75806E] sm:text-[10px]">
             Programa de celebración
           </p>
 
-          <h2 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+          <h2 className="mt-4 font-serif text-5xl font-normal leading-none text-[#4D4A47] sm:text-6xl md:text-7xl">
             Itinerario
           </h2>
 
-          <div className="mt-6 flex items-center gap-4">
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-            <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-          </div>
-
-          <p className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
+          <p className="mx-auto mt-7 max-w-xl font-serif text-lg italic leading-8 text-[#6D6A68] sm:text-xl">
             Cada momento ha sido preparado para compartirlo contigo.
           </p>
         </motion.div>
 
-        {/* PROGRAMA */}
-        <div className="relative mx-auto mt-16 max-w-4xl border-y border-[#C7A46A]/30">
-          {events.map((event, index) => {
-            const Icon = event.icon;
+        {/* TIMELINE */}
+        <div className="relative">
+          {/* LÍNEA CENTRAL ESCRITORIO */}
+          <div className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#8B947C]/50 to-transparent md:block" />
 
-            return (
-              <motion.article
-                key={event.title}
-                className={`relative grid grid-cols-[90px_1fr] gap-5 px-1 py-9 sm:grid-cols-[150px_1fr] sm:gap-10 sm:px-6 sm:py-12 md:grid-cols-[190px_1fr] ${
-                  index !== events.length - 1
-                    ? "border-b border-[#C7A46A]/25"
-                    : ""
-                }`}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
-                transition={{
-                  duration: 0.9,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                {/* HORA */}
-                <div className="flex flex-col items-center justify-center border-r border-[#C7A46A]/25 pr-5 text-center sm:pr-10">
-                  <span className="font-serif text-2xl leading-none text-[#433A34] sm:text-4xl md:text-5xl">
-                    {event.time}
-                  </span>
+          {/* LÍNEA MÓVIL */}
+          <div className="pointer-events-none absolute bottom-8 left-[25px] top-8 w-px bg-gradient-to-b from-transparent via-[#8B947C]/45 to-transparent md:hidden" />
 
-                  <span className="mt-3 text-[7px] uppercase tracking-[0.35em] text-[#9E8E7B] sm:text-[9px]">
-                    {event.period}
-                  </span>
-                </div>
+          <div className="space-y-10 md:space-y-16">
+            {eventos.map((evento, index) => {
+              const Icon = evento.icon;
+              const esIzquierda = index % 2 === 0;
 
-                {/* INFORMACIÓN */}
-                <div className="flex items-center gap-4 sm:gap-7">
-                  <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#C7A46A]/35 bg-white/30 sm:flex">
-                    <Icon
-                      size={21}
-                      strokeWidth={1.25}
-                      className="text-[#B89B5E]"
+              return (
+                <motion.article
+                  key={evento.title}
+                  variants={
+                    esIzquierda ? aparecerIzquierda : aparecerDerecha
+                  }
+                  className={`relative grid grid-cols-[52px_1fr] items-center gap-5 md:grid-cols-[1fr_110px_1fr] md:gap-8 ${
+                    esIzquierda ? "" : "md:text-right"
+                  }`}
+                >
+                  {/* PUNTO MÓVIL */}
+                  <div className="relative z-20 flex h-[52px] w-[52px] items-center justify-center md:hidden">
+                    <div
+                      className="absolute inset-0 rounded-full opacity-20"
+                      style={{
+                        backgroundColor: evento.accent,
+                      }}
                     />
+
+                    <div
+                      className="relative flex h-10 w-10 items-center justify-center rounded-full border bg-[#FAF9F7]"
+                      style={{
+                        borderColor: `${evento.accent}70`,
+                        color: evento.accent,
+                      }}
+                    >
+                      <Icon size={17} strokeWidth={1.3} />
+                    </div>
                   </div>
 
-                  <div>
-                    <div className="mb-3 flex items-center gap-3 sm:hidden">
-                      <Icon
-                        size={17}
-                        strokeWidth={1.3}
-                        className="text-[#B89B5E]"
+                  {/* TARJETA IZQUIERDA */}
+                  <div
+                    className={`${
+                      esIzquierda
+                        ? "md:col-start-1"
+                        : "md:col-start-3 md:row-start-1"
+                    }`}
+                  >
+                    <div
+                      className={`relative overflow-hidden px-6 py-8 shadow-[0_18px_55px_rgba(75,78,68,0.08)] sm:px-8 sm:py-9 ${
+                        esIzquierda
+                          ? "md:text-right"
+                          : "md:text-left"
+                      }`}
+                      style={{
+                        backgroundColor: evento.background,
+                      }}
+                    >
+                      {/* NÚMERO GRANDE */}
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute -top-5 font-serif text-[7rem] leading-none opacity-[0.06] ${
+                          esIzquierda ? "-right-1" : "-left-1"
+                        }`}
+                        style={{
+                          color: evento.accent,
+                        }}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      {/* ACENTO SUPERIOR */}
+                      <div
+                        className={`absolute top-0 h-1 w-24 ${
+                          esIzquierda ? "right-0" : "left-0"
+                        }`}
+                        style={{
+                          backgroundColor: evento.accent,
+                        }}
                       />
 
-                      <span className="h-px w-8 bg-[#C7A46A]/50" />
+                      <div className="relative">
+                        {/* HORA MÓVIL */}
+                        <div className="flex items-baseline gap-2 md:hidden">
+                          <span
+                            className="font-serif text-3xl"
+                            style={{
+                              color: evento.accent,
+                            }}
+                          >
+                            {evento.time}
+                          </span>
+
+                          <span className="text-[8px] uppercase tracking-[0.32em] text-[#75806E]">
+                            {evento.period}
+                          </span>
+                        </div>
+
+                        <p className="mt-4 text-[8px] uppercase tracking-[0.4em] text-[#75806E] md:mt-0">
+                          Momento {String(index + 1).padStart(2, "0")}
+                        </p>
+
+                        <h3 className="mt-3 font-serif text-3xl font-normal text-[#4D4A47] sm:text-4xl">
+                          {evento.title}
+                        </h3>
+
+                        <p className="mt-4 text-sm leading-7 text-[#66625F] sm:text-base">
+                          {evento.description}
+                        </p>
+
+                        <div
+                          className={`mt-6 flex items-center gap-3 ${
+                            esIzquierda
+                              ? "md:justify-end"
+                              : "md:justify-start"
+                          }`}
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rotate-45"
+                            style={{
+                              backgroundColor: evento.accent,
+                            }}
+                          />
+
+                          <span className="h-px w-12 bg-[#8B947C]/40" />
+                        </div>
+                      </div>
                     </div>
-
-                    <h3 className="font-serif text-2xl font-normal text-[#433A34] sm:text-3xl md:text-4xl">
-                      {event.title}
-                    </h3>
-
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-[#6D5E52] sm:text-base sm:leading-7">
-                      {event.description}
-                    </p>
                   </div>
-                </div>
 
-                {/* NÚMERO DECORATIVO */}
-                <span className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 font-serif text-[5rem] leading-none text-[#B89B5E]/5 md:block">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </motion.article>
-            );
-          })}
+                  {/* CENTRO ESCRITORIO */}
+                  <div className="relative z-20 hidden flex-col items-center md:col-start-2 md:row-start-1 md:flex">
+                    <span
+                      className="mb-3 font-serif text-2xl"
+                      style={{
+                        color: evento.accent,
+                      }}
+                    >
+                      {evento.time}
+                    </span>
+
+                    <span className="mb-4 text-[7px] uppercase tracking-[0.35em] text-[#75806E]">
+                      {evento.period}
+                    </span>
+
+                    <div
+                      className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full"
+                      style={{
+                        backgroundColor: `${evento.accent}20`,
+                      }}
+                    >
+                      <div
+                        className="flex h-12 w-12 items-center justify-center rounded-full border bg-[#FAF9F7]"
+                        style={{
+                          borderColor: `${evento.accent}75`,
+                          color: evento.accent,
+                        }}
+                      >
+                        <Icon size={20} strokeWidth={1.25} />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ESPACIO OPUESTO */}
+                  <div
+                    className={`hidden md:block ${
+                      esIzquierda
+                        ? "md:col-start-3 md:row-start-1"
+                        : "md:col-start-1 md:row-start-1"
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center gap-4 ${
+                        esIzquierda
+                          ? "justify-start"
+                          : "justify-end"
+                      }`}
+                    >
+                      <span className="h-px w-16 bg-[#8B947C]/25 lg:w-24" />
+
+                      <span
+                        className="h-2 w-2 rotate-45 border"
+                        style={{
+                          borderColor: evento.accent,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
 
         {/* CIERRE */}
         <motion.div
-          className="mx-auto mt-14 flex max-w-xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.25 }}
+          variants={aparecer}
+          className="mx-auto mt-20 flex max-w-xl flex-col items-center text-center md:mt-28"
         >
-          <span className="h-px w-16 bg-gradient-to-r from-transparent via-[#C7A46A] to-transparent" />
+          <div className="flex items-center gap-4">
+            <span className="h-px w-12 bg-[#8B947C]/45 sm:w-20" />
 
-          <p className="mt-5 text-[9px] uppercase tracking-[0.4em] text-[#9E8E7B]">
+            <span className="h-2 w-2 rotate-45 bg-[#8971A1]" />
+
+            <span className="h-px w-12 bg-[#8B947C]/45 sm:w-20" />
+          </div>
+
+          <p className="mt-6 text-[9px] uppercase tracking-[0.45em] text-[#75806E]">
             Te esperamos
           </p>
 
-          <p className="mt-3 font-serif text-xl italic text-[#433A34] sm:text-2xl">
+          <p className="mt-3 font-serif text-2xl italic text-[#4D4A47] sm:text-3xl">
             para celebrar juntos cada instante
           </p>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

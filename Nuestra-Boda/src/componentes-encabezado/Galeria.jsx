@@ -1,18 +1,65 @@
 // NuestraHistoria.jsx
 
-import React from "react";
-import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
-import Carousel from "./carrusel";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Heart,
+  Sparkles,
+} from "lucide-react";
 
-const fadeUp = {
+const contenedor = {
   hidden: {
     opacity: 0,
-    y: 35,
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const aparecer = {
+  hidden: {
+    opacity: 0,
+    y: 28,
   },
   show: {
     opacity: 1,
     y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerIzquierda = {
+  hidden: {
+    opacity: 0,
+    x: -45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerDerecha = {
+  hidden: {
+    opacity: 0,
+    x: 45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
     transition: {
       duration: 1,
       ease: [0.22, 1, 0.36, 1],
@@ -21,167 +68,339 @@ const fadeUp = {
 };
 
 export default function NuestraHistoria() {
+  const imagenes = [
+    {
+      src: "/Carrusel01.JPG",
+      alt: "Recuerdo de nuestra historia 1",
+      posicionMovil: "center center",
+      posicionEscritorio: "center 20%",
+    },
+    {
+      src: "/Carrusel02.JPG",
+      alt: "Recuerdo de nuestra historia 2",
+      posicionMovil: "center center",
+      posicionEscritorio: "center 30%",
+    },
+    {
+      src: "/Carrusel03.JPG",
+      alt: "Recuerdo de nuestra historia 3",
+      posicionMovil: "center center",
+      posicionEscritorio: "center 60%",
+    },
+    {
+      src: "/Carrusel04.JPG",
+      alt: "Recuerdo de nuestra historia 4",
+      posicionMovil: "center center",
+      posicionEscritorio: "center center",
+    },
+  ];
+
+  const [indice, setIndice] = useState(0);
+  const [direccion, setDireccion] = useState(1);
+  const [esMovil, setEsMovil] = useState(false);
+
+  /*
+   * Precarga las imágenes para evitar que aparezca
+   * un fondo blanco durante los cambios.
+   */
+  useEffect(() => {
+    imagenes.forEach(({ src }) => {
+      const imagen = new Image();
+      imagen.src = src;
+    });
+  }, []);
+
+  /*
+   * Detecta si estamos en móvil para utilizar una
+   * posición de imagen diferente.
+   */
+  useEffect(() => {
+    const revisarPantalla = () => {
+      setEsMovil(window.innerWidth < 768);
+    };
+
+    revisarPantalla();
+
+    window.addEventListener("resize", revisarPantalla);
+
+    return () => {
+      window.removeEventListener("resize", revisarPantalla);
+    };
+  }, []);
+
+  /*
+   * Cambio automático.
+   */
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setDireccion(1);
+
+      setIndice((indiceActual) => {
+        return (indiceActual + 1) % imagenes.length;
+      });
+    }, 4500);
+
+    return () => clearInterval(intervalo);
+  }, [imagenes.length]);
+
+  const siguienteImagen = () => {
+    setDireccion(1);
+
+    setIndice((indiceActual) => {
+      return (indiceActual + 1) % imagenes.length;
+    });
+  };
+
+  const imagenAnterior = () => {
+    setDireccion(-1);
+
+    setIndice((indiceActual) => {
+      return (indiceActual - 1 + imagenes.length) % imagenes.length;
+    });
+  };
+
+  const seleccionarImagen = (nuevoIndice) => {
+    setDireccion(nuevoIndice > indice ? 1 : -1);
+    setIndice(nuevoIndice);
+  };
+
+  const numeroActual = String(indice + 1).padStart(2, "0");
+  const totalImagenes = String(imagenes.length).padStart(2, "0");
+
+  const posicionActual = esMovil
+    ? imagenes[indice].posicionMovil
+    : imagenes[indice].posicionEscritorio;
+
   return (
     <motion.section
-      variants={fadeUp}
+      variants={contenedor}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      className="relative isolate w-full overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+      viewport={{
+        once: true,
+        amount: 0.15,
+      }}
+      className="relative isolate w-full overflow-hidden bg-[#F3F0F1] px-5 py-24 sm:px-8 md:py-32 lg:px-12"
     >
-      {/* FONDO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(180deg,#F9F6F0_0%,#F1E9DF_100%)]" />
+      {/* FONDO PRINCIPAL */}
+      <div className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(135deg,#F8F7F4_0%,#F3F0F1_48%,#E8ECE4_100%)]" />
 
-      {/* LUZ SUAVE */}
-      <div className="pointer-events-none absolute -left-32 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-white/70 blur-3xl" />
+      {/* FRANJA LAVANDA */}
+      <div className="pointer-events-none absolute right-0 top-0 -z-20 hidden h-full w-[22%] bg-[#B8A3C8]/18 lg:block" />
 
-      <div className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[450px] w-[450px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
+      {/* LUZ SUPERIOR */}
+      <div className="pointer-events-none absolute -left-40 -top-48 -z-20 h-[480px] w-[480px] rounded-full bg-white/75 blur-3xl" />
+
+      {/* LUZ INFERIOR */}
+      <div className="pointer-events-none absolute -bottom-56 right-[15%] -z-20 h-[480px] w-[480px] rounded-full bg-[#AAB39A]/20 blur-3xl" />
 
       {/* TEXTURA DE PAPEL */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.04] mix-blend-multiply"
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E\")",
         }}
       />
 
-      {/* DECORACIÓN BOTÁNICA IZQUIERDA */}
-      <svg
+      {/* TEXTO DECORATIVO */}
+      <motion.p
+        variants={aparecerDerecha}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-8 -left-12 h-64 w-52 text-[#A99886]/18 sm:h-80 sm:w-64"
-        viewBox="0 0 250 320"
-        fill="none"
+        className="pointer-events-none absolute -right-12 bottom-16 hidden rotate-90 font-serif text-[5rem] italic leading-none text-[#8971A1]/[0.07] xl:block"
       >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
+        recuerdos
+      </motion.p>
 
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-      </svg>
-
-      {/* CONTENIDO */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
+      <div className="relative mx-auto w-full max-w-7xl">
         {/* ENCABEZADO */}
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <motion.div
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-white/35"
-            initial={{ opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-          >
-            <Heart
-              size={18}
-              strokeWidth={1.35}
-              className="text-[#B89B5E]"
-            />
-          </motion.div>
-
-          <motion.p
-            className="mt-6 text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-          >
-            Un recorrido por nuestros recuerdos
-          </motion.p>
-
-          <motion.h2
-            className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.9,
-              delay: 0.35,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            Nuestra historia
-          </motion.h2>
-
-          <motion.div
-            className="mt-6 flex items-center gap-4"
-            initial={{ opacity: 0, scaleX: 0.7 }}
-            whileInView={{ opacity: 1, scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.45 }}
-          >
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-            <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-          </motion.div>
-
-          <motion.p
-            className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-          >
-            Cada imagen guarda un instante, una sonrisa y un recuerdo que nos
-            trajo hasta aquí.
-          </motion.p>
-        </div>
-
-        {/* CONTENEDOR DEL CARRUSEL */}
         <motion.div
-          className="relative mx-auto mt-14 w-full max-w-4xl"
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            delay: 0.25,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+          variants={aparecer}
+          className="mb-12 flex flex-col gap-7 md:mb-16 md:flex-row md:items-end md:justify-between"
         >
-          {/* SOMBRA */}
-          <div className="absolute inset-x-10 bottom-[-18px] h-16 rounded-full bg-[#6D5E52]/12 blur-2xl" />
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-4">
+              <span className="h-px w-10 bg-[#8971A1]/70 sm:w-16" />
 
-          {/* MARCO PRINCIPAL */}
-          <div className="relative border border-[#C7A46A]/35 bg-white/35 p-3 shadow-[0_28px_85px_rgba(67,58,52,0.12)] backdrop-blur-sm sm:p-5 md:p-6">
-            {/* MARCO INTERIOR */}
-            <div className="pointer-events-none absolute inset-2 border border-[#B89B5E]/15 sm:inset-3" />
+              <Heart
+                size={16}
+                strokeWidth={1.3}
+                className="text-[#8971A1]"
+              />
 
-            {/* ESQUINAS DECORATIVAS */}
-            <span className="pointer-events-none absolute left-2 top-2 h-7 w-7 border-l border-t border-[#B89B5E]/55 sm:left-3 sm:top-3" />
-            <span className="pointer-events-none absolute right-2 top-2 h-7 w-7 border-r border-t border-[#B89B5E]/55 sm:right-3 sm:top-3" />
-            <span className="pointer-events-none absolute bottom-2 left-2 h-7 w-7 border-b border-l border-[#B89B5E]/55 sm:bottom-3 sm:left-3" />
-            <span className="pointer-events-none absolute bottom-2 right-2 h-7 w-7 border-b border-r border-[#B89B5E]/55 sm:bottom-3 sm:right-3" />
-
-            <div className="relative z-10 overflow-hidden bg-[#EEE6DC]">
-              <Carousel />
+              <p className="text-[9px] uppercase tracking-[0.48em] text-[#75806E] sm:text-[10px]">
+                Memorias compartidas
+              </p>
             </div>
+
+            <h2 className="mt-6 font-serif text-5xl font-normal leading-[0.95] text-[#4D4A47] sm:text-6xl md:text-7xl">
+              Nuestra
+
+              <span className="ml-3 font-cursiveDancing font-normal text-[#8971A1] sm:ml-4">
+                historia
+              </span>
+            </h2>
           </div>
+
+          <motion.p
+            variants={aparecer}
+            className="max-w-sm border-l border-[#AAB39A]/70 pl-5 font-serif text-base italic leading-7 text-[#6D6A68] sm:text-lg"
+          >
+            Cada fotografía guarda un instante que nos condujo hasta este
+            momento.
+          </motion.p>
         </motion.div>
 
-        {/* TEXTO FINAL */}
-        <motion.div
-          className="mx-auto mt-12 flex max-w-xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-        >
-          <span className="h-px w-16 bg-gradient-to-r from-transparent via-[#C7A46A] to-transparent" />
+        {/* COMPOSICIÓN PRINCIPAL */}
+        <div className="items-center gap-10 l] lg:gap-0">
+          {/* CARRUSEL */}
+          <motion.div
+            variants={aparecerIzquierda}
+            className="relative z-20"
+          >
+            {/* SOMBRA INFERIOR */}
+            <div className="pointer-events-none absolute bottom-[-24px] left-[8%] right-[8%] h-20 rounded-full bg-[#4D4A47]/15 blur-3xl" />
 
-          <p className="mt-5 text-[9px] uppercase tracking-[0.38em] text-[#9E8E7B]">
-            Y lo mejor de nuestra historia
-          </p>
+            {/* MARCO DE FOTOGRAFÍA */}
+            <div className="relative bg-[#FCFBF8] p-3 shadow-[0_35px_95px_rgba(63,68,57,0.18)] sm:p-5">
+              {/* LÍNEA SUPERIOR */}
+              <div className="absolute left-3 right-3 top-3 z-30 flex items-center justify-between text-white sm:left-5 sm:right-5 sm:top-5">
 
-          <p className="mt-3 font-serif text-xl italic text-[#433A34] sm:text-2xl">
-            apenas está por comenzar
-          </p>
-        </motion.div>
+                <div className="bg-[#4D4A47]/30 px-3 py-2 text-[9px] tracking-[0.22em] backdrop-blur-md">
+                  {numeroActual} / {totalImagenes}
+                </div>
+              </div>
+
+              {/* VENTANA DEL CARRUSEL */}
+              <div className="relative h-[470px] overflow-hidden bg-[#DDE1D8] sm:h-[570px] md:h-[650px] lg:h-[680px]">
+                <AnimatePresence initial={false} custom={direccion}>
+                  <motion.img
+                    key={imagenes[indice].src}
+                    custom={direccion}
+                    src={imagenes[indice].src}
+                    alt={imagenes[indice].alt}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{
+                      objectPosition: posicionActual,
+                    }}
+                    initial={{
+                      opacity: 0,
+                      scale: 1.06,
+                      x: direccion > 0 ? 25 : -25,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      x: 0,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: 1.02,
+                      x: direccion > 0 ? -18 : 18,
+                    }}
+                    transition={{
+                      opacity: {
+                        duration: 0.65,
+                      },
+                      scale: {
+                        duration: 1.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                      x: {
+                        duration: 0.75,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    }}
+                  />
+                </AnimatePresence>
+
+                {/* CAPAS SOBRE LA FOTO */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#34392F]/40 via-transparent to-black/5" />
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/5" />
+
+                {/* FRASE SOBRE LA FOTO */}
+                <motion.div
+                  key={`texto-${indice}`}
+                  initial={{
+                    opacity: 0,
+                    y: 18,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.2,
+                  }}
+                  className="absolute bottom-7 left-6 right-6 z-20 text-white sm:bottom-9 sm:left-9 sm:right-9"
+                >
+                  <div className="flex items-end justify-between gap-5">
+                    <div>
+
+                      <p className="mt-3 max-w-md font-serif text-xl italic leading-relaxed drop-shadow-md sm:text-2xl">
+                        “Georgina & Luis”
+                      </p>
+                    </div>
+
+                    <Sparkles
+                      size={20}
+                      strokeWidth={1.2}
+                      className="hidden shrink-0 text-white/80 sm:block"
+                    />
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* CONTROLES INFERIORES */}
+              <div className="flex items-center justify-between gap-4 px-1 pb-1 pt-5 sm:px-2 sm:pt-6">
+                <button
+                  type="button"
+                  onClick={imagenAnterior}
+                  aria-label="Ver fotografía anterior"
+                  className="group flex h-11 w-11 shrink-0 items-center justify-center border border-[#8B947C]/45 text-[#65705D] transition duration-300 hover:bg-[#8B947C] hover:text-white"
+                >
+                  <ArrowLeft
+                    size={17}
+                    strokeWidth={1.4}
+                    className="transition-transform duration-300 group-hover:-translate-x-1"
+                  />
+                </button>
+
+                {/* INDICADORES */}
+                <div className="flex flex-1 items-center justify-center gap-2">
+                  {imagenes.map((imagen, i) => (
+                    <button
+                      key={imagen.src}
+                      type="button"
+                      onClick={() => seleccionarImagen(i)}
+                      aria-label={`Ver fotografía ${i + 1}`}
+                      className={`h-[3px] transition-all duration-500 ${
+                        indice === i
+                          ? "w-9 bg-[#8971A1]"
+                          : "w-4 bg-[#AAB39A]/45 hover:bg-[#AAB39A]"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={siguienteImagen}
+                  aria-label="Ver siguiente fotografía"
+                  className="group flex h-11 w-11 shrink-0 items-center justify-center border border-[#8B947C]/45 text-[#65705D] transition duration-300 hover:bg-[#8B947C] hover:text-white"
+                >
+                  <ArrowRight
+                    size={17}
+                    strokeWidth={1.4}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </motion.section>
   );

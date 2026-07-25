@@ -1,17 +1,68 @@
 // AlbumCompartido.jsx
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Images, ArrowUpRight, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Camera,
+  Download,
+  Images,
+  QrCode,
+  Sparkles,
+  X,
+} from "lucide-react";
 
-const fadeUp = {
+const contenedor = {
   hidden: {
     opacity: 0,
-    y: 35,
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const aparecer = {
+  hidden: {
+    opacity: 0,
+    y: 28,
   },
   show: {
     opacity: 1,
     y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerIzquierda = {
+  hidden: {
+    opacity: 0,
+    x: -40,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerDerecha = {
+  hidden: {
+    opacity: 0,
+    x: 40,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
     transition: {
       duration: 1,
       ease: [0.22, 1, 0.36, 1],
@@ -22,201 +73,300 @@ const fadeUp = {
 export default function AlbumCompartido() {
   const [open, setOpen] = useState(false);
 
+  const codigoAlbum = "ES5dfda38c";
+
+  const enlaceAplicacion =
+    "https://apps.apple.com/mx/app/wedshoots/id660256196";
+
+  /*
+   * Cierra el modal al presionar Escape
+   * y bloquea el scroll mientras está abierto.
+   */
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const cerrarConEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    const overflowAnterior = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", cerrarConEscape);
+
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      window.removeEventListener("keydown", cerrarConEscape);
+    };
+  }, [open]);
+
   return (
     <>
-      {/* SECCIÓN ÁLBUM COMPARTIDO */}
       <motion.section
-        variants={fadeUp}
+        variants={contenedor}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-        className="relative isolate overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+        viewport={{
+          once: true,
+          amount: 0.15,
+        }}
+        className="relative isolate w-full overflow-hidden bg-[#F5F2ED] px-5 py-24 sm:px-8 md:py-32 lg:px-12"
       >
         {/* FONDO */}
-        <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_50%,#E9DED1_100%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-30 bg-[#F5F2ED]" />
 
-        {/* LUCES SUAVES */}
-        <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[460px] w-[460px] rounded-full bg-white/70 blur-3xl" />
+        {/* BLOQUE LAVANDA */}
+        <div className="pointer-events-none absolute right-0 top-0 -z-20 h-[250px] w-[58%] bg-[#8D78A3]/10 sm:h-[340px] lg:w-[38%]" />
 
-        <div className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
+        {/* BLOQUE SALVIA */}
+        <div className="pointer-events-none absolute bottom-0 left-0 -z-20 h-[280px] w-[62%] bg-[#8E9880]/12 sm:h-[380px] lg:w-[42%]" />
 
-        {/* TEXTURA DE PAPEL */}
+        {/* LÍNEAS VERTICALES */}
+        <div className="pointer-events-none absolute left-[7%] top-0 -z-10 hidden h-full w-px bg-[#8E9880]/14 md:block" />
+
+        <div className="pointer-events-none absolute right-[7%] top-0 -z-10 hidden h-full w-px bg-[#8D78A3]/14 md:block" />
+
+        {/* TEXTURA */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.04] mix-blend-multiply"
           style={{
             backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E\")",
           }}
         />
 
-        {/* BOTÁNICO IZQUIERDO */}
-        <svg
+        {/* NÚMERO DECORATIVO */}
+        <motion.span
+          variants={aparecerIzquierda}
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-12 -left-16 h-72 w-60 text-[#9E8E7B]/15 sm:h-96 sm:w-80"
-          viewBox="0 0 250 320"
-          fill="none"
+          className="pointer-events-none absolute -left-3 top-10 -z-10 font-serif text-[8rem] leading-none text-[#8E9880]/[0.06] sm:left-5 sm:text-[11rem] md:left-[8%] md:text-[15rem]"
         >
-          <path
-            d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
+          05
+        </motion.span>
 
-          <path
-            d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-        </svg>
+        {/* CÁMARA DECORATIVA */}
+        <motion.div
+          variants={aparecerDerecha}
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 bottom-12 -z-10 hidden text-[#8D78A3]/[0.07] lg:block"
+        >
+          <Camera size={220} strokeWidth={0.65} />
+        </motion.div>
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
           {/* ENCABEZADO */}
           <motion.div
-            className="mx-auto mb-14 flex max-w-2xl flex-col items-center text-center"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
+            variants={aparecer}
+            className="mx-auto max-w-3xl text-center"
           >
-            <p className="text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]">
+            <div className="flex items-center justify-center gap-4">
+              <span className="h-px w-10 bg-[#8E9880]/55 sm:w-16" />
+
+              <Images
+                size={17}
+                strokeWidth={1.25}
+                className="text-[#8D78A3]"
+              />
+
+              <span className="h-px w-10 bg-[#8E9880]/55 sm:w-16" />
+            </div>
+
+            <p className="mt-6 text-[9px] uppercase tracking-[0.5em] text-[#8E9880] sm:text-[10px]">
               Comparte tus recuerdos
             </p>
 
-            <h2 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+            <h2 className="mt-5 font-serif text-5xl font-normal leading-[0.95] text-[#8D78A3] sm:text-6xl md:text-7xl">
               Álbum compartido
             </h2>
 
-            <div className="mt-6 flex items-center justify-center gap-4">
-              <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-
-              <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-
-              <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-            </div>
-
-            <p className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
+            <p className="mx-auto mt-7 max-w-xl font-serif text-lg italic leading-8 text-[#8E9880] sm:text-xl">
               Cada fotografía será parte de los recuerdos que guardaremos de
               este día.
             </p>
           </motion.div>
 
-          {/* CONTENIDO */}
+          {/* FOTOGRAFÍA PRINCIPAL */}
           <motion.div
-            className="relative mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-[#C7A46A]/30 bg-white/30 shadow-[0_28px_80px_rgba(67,58,52,0.1)] backdrop-blur-sm md:grid-cols-[1.2fr_0.8fr]"
-            initial={{ opacity: 0, y: 35, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            variants={aparecer}
+            className="relative mx-auto mt-14 w-full max-w-5xl md:mt-20"
           >
-            {/* MARCO INTERIOR */}
-            <div className="pointer-events-none absolute inset-3 z-20 border border-[#B89B5E]/15" />
+            {/* MARCO DESPLAZADO */}
+            <div className="pointer-events-none absolute -left-3 top-5 h-full w-full border border-[#8D78A3]/25 sm:-left-7 sm:top-8" />
 
-            {/* IMAGEN */}
-            <motion.div
-              className="relative min-h-[420px] overflow-hidden border-b border-[#C7A46A]/25 bg-[#F5EFE7] md:min-h-[620px] md:border-b-0 md:border-r"
-              initial={{ opacity: 0, x: -25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.9,
-                delay: 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <img
-                src="/albun.png"
-                alt="Fotografías del álbum compartido"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
+            <div className="pointer-events-none absolute -right-3 -top-4 h-full w-full border border-[#8E9880]/22 sm:-right-6 sm:-top-7" />
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#433A34]/15 via-transparent to-white/5" />
+            {/* SOMBRA */}
+            <div className="pointer-events-none absolute bottom-[-28px] left-[10%] right-[10%] h-24 rounded-full bg-[#8E9880]/20 blur-3xl" />
 
-              {/* ETIQUETA SOBRE LA IMAGEN */}
-              <div className="absolute bottom-7 left-7 right-7 border border-white/35 bg-white/15 px-5 py-4 text-center text-white shadow-lg backdrop-blur-md sm:bottom-10 sm:left-10 sm:right-10">
-                <p className="text-[9px] uppercase tracking-[0.35em]">
-                  Un día para recordar
-                </p>
+            <div className="relative bg-[#F5F2ED] p-3 shadow-[0_35px_95px_rgba(92,95,82,0.17)] sm:p-5">
+              <div className="relative h-[430px] overflow-hidden bg-[#8E9880]/10 sm:h-[560px] md:h-[660px] lg:h-[720px]">
+                <img
+                  src="/albun.png"
+                  alt="Fotografías del álbum compartido"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+
+                {/* ETIQUETA SUPERIOR */}
+                <div className="absolute left-5 top-5 border border-[#F5F2ED]/65 bg-[#8E9880]/45 px-4 py-3 text-[#F5F2ED] shadow-lg backdrop-blur-md sm:left-8 sm:top-8">
+                  <p className="text-[7px] uppercase tracking-[0.4em]">
+                    Georgina & Luis
+                  </p>
+                </div>
+
+                {/* CONTADOR DECORATIVO */}
+                <div className="absolute right-5 top-5 border border-[#F5F2ED]/65 bg-[#8D78A3]/45 px-4 py-3 text-[#F5F2ED] shadow-lg backdrop-blur-md sm:right-8 sm:top-8">
+                  <p className="font-serif text-lg">
+                    29 · 08 · 26
+                  </p>
+                </div>
+
+                {/* TEXTO SOBRE IMAGEN */}
+                <div className="absolute bottom-0 left-0 right-0 flex justify-center px-5 py-7 sm:px-8 sm:py-10">
+                  <div className="max-w-xl border border-[#F5F2ED]/65 bg-[#8D78A3]/50 px-6 py-5 text-center text-[#F5F2ED] shadow-xl backdrop-blur-md sm:px-9">
+                    <p className="text-[7px] uppercase tracking-[0.45em] text-[#F5F2ED]/80">
+                      Un día para recordar
+                    </p>
+
+                    <p className="mt-3 font-serif text-xl italic leading-7 sm:text-3xl">
+                      Captura cada instante y compártelo con nosotros
+                    </p>
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            </div>
 
+            {/* SELLO FLOTANTE */}
+            <motion.div
+              variants={aparecerDerecha}
+              className="absolute -bottom-10 right-3 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#F5F2ED]/75 bg-[#8D78A3] text-center text-[#F5F2ED] shadow-[0_18px_45px_rgba(141,120,163,0.28)] sm:-right-8 sm:bottom-12 sm:h-28 sm:w-28"
+            >
+              <Camera size={20} strokeWidth={1.2} />
+
+              <p className="mt-2 text-[6px] uppercase tracking-[0.35em]">
+                Comparte
+              </p>
+            </motion.div>
+          </motion.div>
+
+          {/* INFORMACIÓN INFERIOR */}
+          <div className="mx-auto mt-24 grid max-w-5xl grid-cols-1 items-center gap-10 md:mt-28 md:grid-cols-[1fr_auto_1fr] md:gap-12">
             {/* TEXTO */}
             <motion.div
-              className="relative flex min-h-[420px] flex-col items-center justify-center px-8 py-16 text-center sm:px-12 md:min-h-[620px]"
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.9,
-                delay: 0.25,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              variants={aparecerIzquierda}
+              className="text-center md:text-right"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
-                <Images
-                  size={22}
-                  strokeWidth={1.3}
-                  className="text-[#B89B5E]"
-                />
-              </div>
-
-              <p className="mt-7 text-[9px] uppercase tracking-[0.4em] text-[#9E8E7B]">
+              <p className="text-[8px] uppercase tracking-[0.45em] text-[#8E9880]">
                 Nuestros recuerdos
               </p>
 
-              <h3 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl">
-                Comparte tus fotos
+              <h3 className="mt-4 font-serif text-3xl leading-tight text-[#8D78A3] sm:text-4xl">
+                Tus fotografías también contarán nuestra historia
               </h3>
 
-              <div className="mt-7 flex items-center gap-3">
-                <span className="h-px w-10 bg-[#C7A46A]/55" />
+              <p className="mt-5 text-sm leading-8 text-[#8E9880] sm:text-base">
+                Sube las imágenes que captures durante la celebración y
+                ayúdanos a reunir cada sonrisa, abrazo y momento especial.
+              </p>
+            </motion.div>
 
-                <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
+            {/* SELLO CENTRAL */}
+            <motion.div
+              variants={aparecer}
+              className="mx-auto flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full border border-[#8D78A3]/35 bg-[#F5F2ED] shadow-[0_15px_45px_rgba(92,95,82,0.1)] sm:h-28 sm:w-28"
+            >
+              <Sparkles
+                size={19}
+                strokeWidth={1.2}
+                className="text-[#8D78A3]"
+              />
 
-                <span className="h-px w-10 bg-[#C7A46A]/55" />
+              <span className="mt-3 h-px w-8 bg-[#8E9880]/45" />
+
+              <p className="mt-3 text-[6px] uppercase tracking-[0.35em] text-[#8E9880]">
+                Recuerdos
+              </p>
+            </motion.div>
+
+            {/* ACCIÓN */}
+            <motion.div
+              variants={aparecerDerecha}
+              className="flex flex-col items-center md:items-start"
+            >
+              <div className="flex items-center gap-4">
+                <QrCode
+                  size={19}
+                  strokeWidth={1.25}
+                  className="text-[#8D78A3]"
+                />
+
+                <p className="text-[8px] uppercase tracking-[0.42em] text-[#8E9880]">
+                  Acceso al álbum
+                </p>
               </div>
 
-              <p className="mt-7 max-w-sm text-sm leading-7 text-[#6D5E52] sm:text-base">
-                Captura cada instante especial y súbelo a nuestro álbum para
-                revivir esta celebración junto a nosotros.
+              <p className="mt-5 max-w-sm text-center text-sm leading-7 text-[#8E9880] md:text-left sm:text-base">
+                Consulta el código, escanea el QR o descarga la aplicación para
+                comenzar a compartir.
               </p>
 
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="group mt-10 inline-flex items-center justify-center gap-3 border border-[#8F7D68] bg-[#8F7D68] px-8 py-3.5 text-[10px] uppercase tracking-[0.28em] text-white shadow-[0_12px_30px_rgba(109,94,82,0.16)] transition duration-300 hover:-translate-y-1 hover:bg-[#756453]"
+                className="group mt-7 inline-flex min-w-[250px] items-center justify-between bg-[#8D78A3] px-6 py-4 text-[#F5F2ED] shadow-[0_14px_35px_rgba(141,120,163,0.22)] transition duration-300 hover:-translate-y-1 hover:bg-[#8E9880]"
               >
-                Abrir álbum
+                <span className="text-[9px] uppercase tracking-[0.3em]">
+                  Abrir álbum
+                </span>
 
                 <ArrowUpRight
-                  size={15}
-                  strokeWidth={1.5}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  size={17}
+                  strokeWidth={1.4}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </button>
             </motion.div>
+          </div>
+
+          {/* CIERRE */}
+          <motion.div
+            variants={aparecer}
+            className="mx-auto mt-16 flex max-w-2xl items-center justify-center gap-4 md:mt-20"
+          >
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#8E9880]/45" />
+
+            <span className="h-2 w-2 rotate-45 bg-[#8D78A3]" />
+
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#8E9880]/45" />
           </motion.div>
         </div>
       </motion.section>
 
-      {/* MODAL DEL ÁLBUM */}
+      {/* MODAL */}
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#433A34]/55 px-4 py-8 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#8E9880]/65 px-4 py-8 backdrop-blur-md"
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+            }}
+            transition={{
+              duration: 0.35,
+            }}
             onClick={() => setOpen(false)}
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="album-modal-title"
-              className="relative my-auto w-full max-w-md overflow-hidden border border-[#C7A46A]/40 bg-[#F9F6F0] shadow-[0_35px_100px_rgba(0,0,0,0.3)]"
+              className="relative my-auto w-full max-w-[460px] overflow-hidden bg-[#F5F2ED] shadow-[0_35px_110px_rgba(50,52,45,0.35)]"
               initial={{
                 opacity: 0,
                 y: 35,
@@ -238,106 +388,118 @@ export default function AlbumCompartido() {
               }}
               onClick={(event) => event.stopPropagation()}
             >
-              {/* FONDO DEL MODAL */}
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_100%)]" />
+              {/* FRANJA SUPERIOR */}
+              <div className="h-2 w-full bg-[#8D78A3]" />
 
               {/* TEXTURA */}
               <div
                 className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
                 style={{
                   backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
+                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E\")",
                 }}
               />
 
-              {/* MARCO INTERIOR */}
-              <div className="pointer-events-none absolute inset-3 z-10 border border-[#B89B5E]/18" />
+              {/* MARCOS */}
+              <div className="pointer-events-none absolute inset-3 border border-[#8E9880]/25" />
 
-              {/* BOTÓN CERRAR */}
+              <div className="pointer-events-none absolute inset-5 border border-[#8D78A3]/12" />
+
+              {/* CERRAR */}
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar álbum compartido"
-                className="absolute right-5 top-5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-[#C7A46A]/30 bg-[#F8F5F0]/80 text-[#8F7D68] backdrop-blur-sm transition hover:border-[#8F7D68] hover:bg-[#8F7D68] hover:text-white"
+                className="absolute right-5 top-6 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[#8D78A3]/30 bg-[#F5F2ED]/85 text-[#8D78A3] backdrop-blur-sm transition duration-300 hover:bg-[#8D78A3] hover:text-[#F5F2ED]"
               >
-                <X size={17} strokeWidth={1.5} />
+                <X size={18} strokeWidth={1.5} />
               </button>
 
-              {/* CONTENIDO DEL MODAL */}
-              <div className="relative z-20 max-h-[88vh] overflow-y-auto px-7 py-10 text-center sm:px-9">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
-                  <Images
-                    size={21}
-                    strokeWidth={1.3}
-                    className="text-[#B89B5E]"
-                  />
+              <div className="relative z-20 max-h-[88vh] overflow-y-auto px-7 py-12 text-center sm:px-10">
+                {/* SELLO */}
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#8D78A3]/35 text-[#8D78A3]">
+                  <Images size={23} strokeWidth={1.25} />
                 </div>
 
-                <p className="mt-6 text-[9px] uppercase tracking-[0.45em] text-[#9E8E7B]">
+                <p className="mt-6 text-[8px] uppercase tracking-[0.48em] text-[#8E9880]">
                   Comparte tus recuerdos
                 </p>
 
                 <h2
                   id="album-modal-title"
-                  className="mt-4 font-serif text-4xl font-normal text-[#433A34]"
+                  className="mt-4 font-serif text-4xl font-normal leading-tight text-[#8D78A3] sm:text-5xl"
                 >
                   Álbum compartido
                 </h2>
 
-                <div className="mt-6 flex items-center justify-center gap-4">
-                  <span className="h-px w-10 bg-[#C7A46A]/60" />
+                <div className="mx-auto mt-6 flex items-center justify-center gap-4">
+                  <span className="h-px w-10 bg-[#8E9880]/50" />
 
-                  <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
+                  <span className="h-2 w-2 rotate-45 border border-[#8D78A3]" />
 
-                  <span className="h-px w-10 bg-[#C7A46A]/60" />
+                  <span className="h-px w-10 bg-[#8E9880]/50" />
                 </div>
 
                 {/* APLICACIÓN */}
-                <div className="mt-9">
-                  <p className="text-[9px] uppercase tracking-[0.38em] text-[#9E8E7B]">
+                <div className="mt-9 border-y border-[#8E9880]/20 py-7">
+                  <p className="text-[8px] uppercase tracking-[0.4em] text-[#8E9880]">
                     Aplicación
                   </p>
 
-                  <p className="mt-3 font-serif text-2xl text-[#433A34]">
+                  <p className="mt-3 font-serif text-3xl text-[#8D78A3]">
                     Wedshoots
                   </p>
 
                   <a
-                    href="https://apps.apple.com/mx/app/wedshoots/id660256196"
+                    href={enlaceAplicacion}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center justify-center border border-[#8F7D68] bg-[#8F7D68] px-7 py-3 text-[9px] uppercase tracking-[0.25em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#756453]"
+                    className="group mt-6 inline-flex min-w-[230px] items-center justify-between border border-[#8D78A3] px-5 py-3.5 text-[#8D78A3] transition duration-300 hover:-translate-y-0.5 hover:bg-[#8D78A3] hover:text-[#F5F2ED]"
                   >
-                    Descargar app
+                    <span className="text-[8px] uppercase tracking-[0.28em]">
+                      Descargar aplicación
+                    </span>
+
+                    <Download size={15} strokeWidth={1.4} />
                   </a>
                 </div>
 
                 {/* CÓDIGO */}
-                <div className="mt-9">
-                  <p className="text-[9px] uppercase tracking-[0.38em] text-[#9E8E7B]">
+                <div className="mt-8">
+                  <p className="text-[8px] uppercase tracking-[0.4em] text-[#8E9880]">
                     Código del álbum
                   </p>
 
-                  <div className="mt-4 border border-[#C7A46A]/30 bg-white/45 px-4 py-4 font-mono text-xl tracking-[0.24em] text-[#433A34] shadow-inner sm:text-2xl sm:tracking-[0.32em]">
-                    MXat19tb26
+                  <div className="mt-4 border border-[#8E9880]/30 bg-[#8E9880]/[0.07] px-4 py-4 font-mono text-lg tracking-[0.2em] text-[#8D78A3] sm:text-2xl sm:tracking-[0.28em]">
+                    {codigoAlbum}
                   </div>
                 </div>
 
                 {/* QR */}
-                <div className="mt-9 flex justify-center">
-                  <div className="border border-[#C7A46A]/25 bg-white p-3 shadow-[0_16px_40px_rgba(67,58,52,0.12)]">
+                <div className="mt-8 flex justify-center">
+                  <div className="relative bg-[#F5F2ED] p-3 shadow-[0_18px_50px_rgba(92,95,82,0.14)]">
+                    <div className="pointer-events-none absolute -inset-2 border border-[#8D78A3]/20" />
+
                     <img
-                      src="/qr.png"
+                      src="/QR.jpg"
                       alt="Código QR del álbum compartido"
-                      className="h-40 w-40 object-contain sm:h-44 sm:w-44"
+                      className="relative h-40 w-40 object-contain sm:h-44 sm:w-44"
                     />
                   </div>
                 </div>
 
-                <p className="mx-auto mt-7 max-w-xs font-serif text-base italic leading-7 text-[#6D5E52]">
+                <p className="mx-auto mt-8 max-w-xs font-serif text-base italic leading-7 text-[#8E9880]">
                   Escanea el código QR o utiliza la aplicación para compartir
                   tus fotografías con nosotros.
                 </p>
+
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="mt-8 text-[8px] uppercase tracking-[0.38em] text-[#8D78A3] underline decoration-[#8E9880]/40 underline-offset-8 transition hover:text-[#8E9880]"
+                >
+                  Cerrar
+                </button>
               </div>
             </motion.div>
           </motion.div>

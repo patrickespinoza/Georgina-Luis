@@ -2,7 +2,14 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
+
+const PALETA = {
+  salvia: "#8E9880",
+  lavanda: "#8D78A3",
+  ivory: "#F5F2ED",
+  texto: "#4E4852",
+};
 
 const fadeUp = {
   hidden: {
@@ -25,40 +32,35 @@ export default function ImagenSeparacion() {
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
-      className="relative isolate w-full overflow-hidden bg-[#F8F5F0]"
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative isolate w-full overflow-hidden bg-[#F5F2ED]"
     >
-      {/* CONTENEDOR DE LA FOTOGRAFÍA */}
-      <div className="relative min-h-[620px] w-full overflow-hidden sm:min-h-[720px] md:min-h-[820px]">
+      <div className="relative min-h-[650px] w-full overflow-hidden sm:min-h-[760px] md:min-h-[860px]">
         {/* IMAGEN */}
         <motion.img
-          src="/finalboda.webp"
+          src="/IFinal.JPG"
           alt="María y Jonathan celebrando su boda"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          initial={{ scale: 1.08 }}
+          className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+          initial={{ scale: 1.1 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true }}
           transition={{
-            duration: 1.8,
+            duration: 2,
             ease: [0.22, 1, 0.36, 1],
           }}
         />
 
-        {/* VELOS EDITORIALES */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#433A34]/65 via-[#433A34]/10 to-[#433A34]/15" />
+        {/* MANCHAS DECORATIVAS */}
+        <div className="pointer-events-none absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-[#8E9880]/20 blur-3xl" />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#433A34]/15 via-transparent to-[#433A34]/10" />
+        <div className="pointer-events-none absolute -right-24 top-20 h-80 w-80 rounded-full bg-[#8D78A3]/20 blur-3xl" />
 
-        {/* MARCO */}
-        <div className="pointer-events-none absolute inset-5 z-10 border border-white/35 sm:inset-8 md:inset-10" />
 
-        <div className="pointer-events-none absolute inset-7 z-10 border border-[#E7D7B1]/30 sm:inset-10 md:inset-12" />
-
-        {/* PAPEL SUPERIOR */}
+        {/* CORTINA SUPERIOR */}
         <div className="pointer-events-none absolute left-0 top-0 z-20 w-full overflow-hidden leading-none">
           <svg
-            className="block h-[75px] w-full sm:h-[105px]"
-            viewBox="0 0 1440 140"
+            className="block h-[92px] w-full sm:h-[125px]"
+            viewBox="0 0 1440 170"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -66,111 +68,69 @@ export default function ImagenSeparacion() {
               d="
                 M0,0
                 L1440,0
-                L1440,48
-                C1260,95 1110,30 930,65
-                C750,105 590,35 410,72
-                C245,108 120,45 0,82
+                L1440,62
+                C1260,118 1100,42 905,78
+                C725,112 545,40 350,86
+                C210,119 95,67 0,102
                 Z
               "
-              fill="#F8F5F0"
-            />
-          </svg>
-        </div>
-
-        {/* CONTENIDO CENTRAL */}
-        <motion.div
-          className="absolute inset-0 z-10 flex flex-col items-center justify-end px-6 pb-28 text-center text-white sm:pb-36 md:pb-40"
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            delay: 0.25,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/45 bg-white/10 backdrop-blur-md">
-            <Heart size={20} strokeWidth={1.3} />
-          </div>
-
-          <p className="mt-7 text-[9px] uppercase tracking-[0.5em] text-white/80 sm:text-[10px]">
-            Nuestro gran día
-          </p>
-
-          <h2 className="mt-4 font-serif text-4xl font-normal sm:text-5xl md:text-6xl lg:text-7xl">
-            ¡Te esperamos!
-          </h2>
-
-          <div className="mt-7 flex items-center gap-4">
-            <span className="h-px w-12 bg-white/55 sm:w-20" />
-
-            <span className="h-2 w-2 rotate-45 border border-[#E7D7B1]" />
-
-            <span className="h-px w-12 bg-white/55 sm:w-20" />
-          </div>
-
-          <p className="mt-7 max-w-xl font-serif text-lg italic leading-relaxed text-white/90 sm:text-xl md:text-2xl">
-            Será un honor compartir contigo uno de los momentos más importantes
-            de nuestra historia.
-          </p>
-
-          <p className="mt-8 text-[9px] uppercase tracking-[0.4em] text-[#E7D7B1] sm:text-[10px]">
-            María & Jonathan
-          </p>
-        </motion.div>
-
-        {/* PAPEL INFERIOR */}
-        <div className="pointer-events-none absolute bottom-0 left-0 z-20 w-full overflow-hidden leading-none">
-          <svg
-            className="block h-[95px] w-full sm:h-[135px]"
-            viewBox="0 0 1440 160"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* SOMBRA DEL PAPEL */}
-            <path
-              d="
-                M0,86
-                C165,34 305,125 475,75
-                C650,23 800,127 970,70
-                C1135,15 1280,114 1440,58
-                L1440,160
-                L0,160
-                Z
-              "
-              fill="rgba(67,58,52,0.16)"
-              transform="translate(0,-5)"
+              fill={PALETA.ivory}
             />
 
-            {/* PAPEL */}
             <path
               d="
-                M0,86
-                C165,34 305,125 475,75
-                C650,23 800,127 970,70
-                C1135,15 1280,114 1440,58
-                L1440,160
-                L0,160
-                Z
-              "
-              fill="#F8F5F0"
-            />
-
-            {/* BORDE CHAMPAGNE */}
-            <path
-              d="
-                M0,86
-                C165,34 305,125 475,75
-                C650,23 800,127 970,70
-                C1135,15 1280,114 1440,58
+                M0,102
+                C95,67 210,119 350,86
+                C545,40 725,112 905,78
+                C1100,42 1260,118 1440,62
               "
               fill="none"
-              stroke="#C7A46A"
-              strokeOpacity="0.42"
+              stroke={PALETA.salvia}
+              strokeOpacity="0.5"
               strokeWidth="1.5"
             />
           </svg>
         </div>
+
+        {/* ADORNO BOTÁNICO IZQUIERDO */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 250 320"
+          fill="none"
+          className="pointer-events-none absolute -bottom-8 -left-14 z-10 h-72 w-56 text-[#8E9880]/35 sm:h-96 sm:w-72"
+        >
+          <path
+            d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          />
+
+          <path
+            d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          />
+        </svg>
+
+        {/* ADORNO BOTÁNICO DERECHO */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 250 320"
+          fill="none"
+          className="pointer-events-none absolute -right-14 top-5 z-10 h-64 w-52 rotate-180 text-[#8D78A3]/30 sm:h-80 sm:w-64"
+        >
+          <path
+            d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          />
+
+          <path
+            d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          />
+        </svg>
       </div>
     </motion.section>
   );

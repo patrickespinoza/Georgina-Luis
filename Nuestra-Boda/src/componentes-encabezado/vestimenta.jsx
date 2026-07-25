@@ -2,16 +2,50 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { UsersRound } from "lucide-react";
+import {
+  Check,
+  Heart,
+  Shirt,
+  Sparkles,
+  UsersRound,
+} from "lucide-react";
 
-const fadeUp = {
+const contenedor = {
   hidden: {
     opacity: 0,
-    y: 35,
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const aparecer = {
+  hidden: {
+    opacity: 0,
+    y: 28,
   },
   show: {
     opacity: 1,
     y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const aparecerIzquierda = {
+  hidden: {
+    opacity: 0,
+    x: -45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
     transition: {
       duration: 1,
       ease: [0.22, 1, 0.36, 1],
@@ -19,171 +53,252 @@ const fadeUp = {
   },
 };
 
+const aparecerDerecha = {
+  hidden: {
+    opacity: 0,
+    x: 45,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const recomendaciones = [
+  "Etiqueta/gala",
+  "Mujeres vestido largo",
+  "Hombres traje",
+  "No colores claros"
+];
+
 export default function Vestimenta() {
   return (
     <motion.section
-      variants={fadeUp}
+      variants={contenedor}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
-      className="relative isolate overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+      viewport={{
+        once: true,
+        amount: 0.15,
+      }}
+      className="relative isolate w-full overflow-hidden bg-[#F5F2ED] px-5 py-24 sm:px-8 md:py-32 lg:px-12"
     >
-      {/* FONDO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_50%,#E9DED1_100%)]" />
+      {/* FONDO PRINCIPAL */}
+      <div className="pointer-events-none absolute inset-0 -z-30 bg-[#F5F2ED]" />
 
-      {/* TEXTURA DE PAPEL */}
+      {/* BLOQUE LAVANDA SUPERIOR */}
+      <div className="pointer-events-none absolute right-0 top-0 -z-20 h-[230px] w-[58%] bg-[#8D78A3]/10 sm:h-[310px] lg:w-[42%]" />
+
+      {/* BLOQUE SALVIA INFERIOR */}
+      <div className="pointer-events-none absolute bottom-0 left-0 -z-20 h-[250px] w-[62%] bg-[#8E9880]/12 sm:h-[330px] lg:w-[44%]" />
+
+      {/* LÍNEAS VERTICALES */}
+      <div className="pointer-events-none absolute left-[7%] top-0 -z-10 hidden h-full w-px bg-[#8E9880]/15 md:block" />
+
+      <div className="pointer-events-none absolute right-[7%] top-0 -z-10 hidden h-full w-px bg-[#8D78A3]/15 md:block" />
+
+      {/* TEXTURA */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.04] mix-blend-multiply"
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E\")",
         }}
       />
 
-      {/* LUCES SUAVES */}
-      <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[460px] w-[460px] rounded-full bg-white/70 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-44 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
-
-      {/* DECORACIÓN BOTÁNICA */}
-      <svg
+      {/* RAMA SUPERIOR */}
+      <motion.svg
+        variants={aparecerDerecha}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 -left-14 h-72 w-60 text-[#9E8E7B]/15 sm:h-96 sm:w-80"
-        viewBox="0 0 250 320"
+        className="pointer-events-none absolute -right-8 -top-4 h-48 w-36 text-[#8D78A3]/17 sm:h-64 sm:w-48"
+        viewBox="0 0 220 300"
         fill="none"
       >
         <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
+          d="M207 8C166 52 137 97 120 149C107 189 85 233 42 286"
           stroke="currentColor"
-          strokeWidth="1.1"
+          strokeWidth="1.15"
         />
 
         <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
+          d="M164 56C184 57 198 67 207 84M146 91C166 91 181 101 191 119M128 129C148 129 163 140 172 157M111 168C130 169 144 179 153 197"
           stroke="currentColor"
-          strokeWidth="1.1"
+          strokeWidth="1.15"
         />
-      </svg>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <path
+          d="M164 56C150 43 145 29 148 13M146 91C130 80 124 66 125 50M128 129C111 119 104 105 105 88M111 168C93 158 85 143 86 126"
+          stroke="currentColor"
+          strokeWidth="1.15"
+        />
+      </motion.svg>
+
+      {/* RAMA INFERIOR */}
+      <motion.svg
+        variants={aparecerIzquierda}
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-8 -left-10 h-52 w-40 rotate-180 text-[#8E9880]/20 sm:h-64 sm:w-48"
+        viewBox="0 0 220 300"
+        fill="none"
+      >
+        <path
+          d="M207 8C166 52 137 97 120 149C107 189 85 233 42 286"
+          stroke="currentColor"
+          strokeWidth="1.15"
+        />
+
+        <path
+          d="M164 56C184 57 198 67 207 84M146 91C166 91 181 101 191 119M128 129C148 129 163 140 172 157M111 168C130 169 144 179 153 197"
+          stroke="currentColor"
+          strokeWidth="1.15"
+        />
+      </motion.svg>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
         {/* ENCABEZADO */}
         <motion.div
-          className="mx-auto flex max-w-2xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
+          variants={aparecer}
+          className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
         >
-          <p className="text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]">
-            Detalles de la celebración
-          </p>
 
-          <h2 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+          <h2 className="mt-5 font-serif text-5xl font-normal leading-[0.95] text-[#8D78A3] sm:text-6xl md:text-7xl">
             Código de vestimenta
           </h2>
 
-          <div className="mt-6 flex items-center gap-4">
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-            <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-          </div>
 
-          <p className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
-            Nos encantará verte elegante y acorde a la ocasión.
-          </p>
         </motion.div>
 
-        {/* CONTENIDO */}
-        <motion.div
-          className="relative mx-auto mt-14 grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-[#C7A46A]/30 bg-white/30 shadow-[0_28px_80px_rgba(67,58,52,0.1)] backdrop-blur-sm md:grid-cols-[1.2fr_0.8fr]"
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          {/* MARCO INTERIOR */}
-          <div className="pointer-events-none absolute inset-3 z-20 border border-[#B89B5E]/15" />
-
-          {/* IMAGEN DE VESTIMENTA */}
+        {/* COMPOSICIÓN EDITORIAL */}
+        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.72fr_1.15fr_0.72fr] lg:gap-0">
+          {/* COLUMNA IZQUIERDA */}
           <motion.div
-            className="relative min-h-[390px] overflow-hidden border-b border-[#C7A46A]/25 bg-[#F5EFE7] md:min-h-[620px] md:border-b-0 md:border-r"
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.9,
-              delay: 0.15,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            variants={aparecerIzquierda}
+            className="order-2 lg:order-1 lg:pr-10"
           >
-            <img
-              src="/dresscode.png"
-              alt="Código de vestimenta formal"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
+            <div className="border-l border-[#8E9880]/45 pl-6 sm:pl-8 lg:border-l-0 lg:border-r lg:pl-0 lg:pr-9 lg:text-right">
+              <p className="text-[8px] uppercase tracking-[0.45em] text-[#8E9880]">
+                Estilo sugerido
+              </p>
 
-            {/* Velo sutil para integrar la imagen */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#433A34]/5 via-transparent to-white/5" />
+              <h3 className="mt-4 font-serif text-4xl leading-tight text-[#8D78A3] sm:text-5xl">
+                Formal
+                <span className="block italic">elegante</span>
+              </h3>
+
+              <div className="mt-7 flex items-center gap-4 lg:justify-end">
+                <span className="h-px w-14 bg-[#8E9880]/55" />
+
+                <Sparkles
+                  size={15}
+                  strokeWidth={1.2}
+                  className="text-[#8D78A3]"
+                />
+              </div>
+
+              <p className="mt-7 text-sm leading-8 text-[#8E9880] sm:text-base">
+                Para acompañar el estilo de nuestra celebración, te invitamos a
+                elegir un atuendo formal
+              </p>
+
+            </div>
           </motion.div>
 
-          {/* SOLO ADULTOS */}
+          {/* IMAGEN CENTRAL */}
           <motion.div
-            className="relative flex min-h-[390px] flex-col items-center justify-center px-8 py-16 text-center sm:px-12 md:min-h-[620px]"
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.9,
-              delay: 0.25,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            variants={aparecer}
+            className="order-1 relative mx-auto w-full max-w-[580px] lg:order-2"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
-              <UsersRound
-                size={22}
-                strokeWidth={1.3}
-                className="text-[#B89B5E]"
-              />
+            {/* SOMBRA */}
+            <div className="pointer-events-none absolute bottom-[-28px] left-[12%] right-[12%] h-20 rounded-full bg-[#8E9880]/20 blur-3xl" />
+
+            {/* MARCO DESPLAZADO */}
+            <div className="pointer-events-none absolute -left-4 top-5 h-full w-full border border-[#8D78A3]/30 sm:-left-7 sm:top-8" />
+
+            <div className="pointer-events-none absolute -right-3 -top-4 h-full w-full border border-[#8E9880]/22 sm:-right-6 sm:-top-7" />
+
+            {/* FOTOGRAFÍA */}
+            <div className="relative bg-[#F5F2ED] p-3 shadow-[0_35px_90px_rgba(92,95,82,0.17)] sm:p-4">
+              <div className="relative h-[520px] overflow-hidden bg-[#8E9880]/10 sm:h-[650px] md:h-[740px] lg:h-[700px] xl:h-[780px]">
+                <img
+                  src="/dresscode.png"
+                  alt="Código de vestimenta formal elegante"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+
+                {/* SELLO SUPERIOR */}
+                <div className="absolute left-1/2 top-7 -translate-x-1/2">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F5F2ED]/80 bg-[#8E9880]/35 text-[#F5F2ED] shadow-lg backdrop-blur-sm">
+                    <Shirt size={20} strokeWidth={1.25} />
+                  </div>
+                </div>
+
+              </div>
             </div>
 
-            <p className="mt-7 text-[9px] uppercase tracking-[0.4em] text-[#9E8E7B]">
-              Celebración
-            </p>
-
-            <h3 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl">
-              Solo adultos
-            </h3>
-
-            <div className="mt-7 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#C7A46A]/55" />
-              <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-              <span className="h-px w-10 bg-[#C7A46A]/55" />
-            </div>
-
-            <p className="mt-7 max-w-sm text-sm leading-7 text-[#6D5E52] sm:text-base">
-              Deseamos que disfrutes esta celebración con total tranquilidad.
-              Por ello, el evento ha sido planeado exclusivamente para adultos.
-            </p>
-
-            <p className="mt-8 font-serif text-lg italic text-[#8F7D68]">
-              Gracias por tu comprensión.
-            </p>
+            
           </motion.div>
-        </motion.div>
+
+          {/* COLUMNA DERECHA */}
+          <motion.div
+            variants={aparecerDerecha}
+            className="order-3 lg:pl-10"
+          >
+            <div className="border-l border-[#8D78A3]/40 pl-6 sm:pl-8 lg:pl-9">
+              <p className="text-[8px] uppercase tracking-[0.45em] text-[#8D78A3]">
+                Recomendaciones
+              </p>
+
+              <div className="mt-7 space-y-5">
+                {recomendaciones.map((recomendacion) => (
+                  <div
+                    key={recomendacion}
+                    className="flex items-start gap-4 border-b border-[#8E9880]/20 pb-5 last:border-b-0"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#8E9880]/40 text-[#8E9880]">
+                      <Check size={14} strokeWidth={1.6} />
+                    </span>
+
+                    <p className="pt-1 font-serif text-lg leading-6 text-[#8D78A3]">
+                      {recomendacion}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 flex items-center gap-4">
+                <Heart
+                  size={15}
+                  strokeWidth={1.2}
+                  className="text-[#8D78A3]"
+                />
+
+                <span className="h-px flex-1 bg-[#8E9880]/40" />
+              </div>
+            </div>
+          </motion.div>
+        </div>
 
         {/* CIERRE */}
-        <motion.p
-          className="mx-auto mt-10 max-w-xl text-center font-serif text-lg italic text-[#7B6A5C]"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.3 }}
+        <motion.div
+          variants={aparecer}
+          className="mx-auto mt-16 flex max-w-2xl flex-col items-center text-center md:mt-20"
         >
-          Gracias por acompañarnos con tu mejor estilo.
-        </motion.p>
+          <div className="flex items-center gap-4">
+            <span className="h-px w-14 bg-[#8E9880]/45 sm:w-24" />
+
+            <span className="h-2 w-2 rotate-45 bg-[#8D78A3]" />
+
+            <span className="h-px w-14 bg-[#8E9880]/45 sm:w-24" />
+          </div>
+
+          <p className="mt-6 font-serif text-xl italic leading-8 text-[#8E9880] sm:text-2xl">
+            Gracias por acompañarnos.
+          </p>
+        </motion.div>
       </div>
     </motion.section>
   );

@@ -1,34 +1,185 @@
-import React, { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// Portada.jsx
+
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
+  ChevronDown,
   Music2,
   Volume2,
   VolumeX,
-  ChevronDown,
-  Sparkles,
 } from "lucide-react";
-import Countdown from "./componentes-encabezado/encabeza-cuenta";
+
+const FECHA_EVENTO = "2026-08-29T00:00:00";
+
+const obtenerTiempoRestante = () => {
+  const diferencia =
+    new Date(FECHA_EVENTO).getTime() - new Date().getTime();
+
+  if (diferencia <= 0) {
+    return {
+      dias: 0,
+      horas: 0,
+      minutos: 0,
+      segundos: 0,
+    };
+  }
+
+  return {
+    dias: Math.floor(diferencia / (1000 * 60 * 60 * 24)),
+    horas: Math.floor(
+      (diferencia / (1000 * 60 * 60)) % 24
+    ),
+    minutos: Math.floor(
+      (diferencia / (1000 * 60)) % 60
+    ),
+    segundos: Math.floor(
+      (diferencia / 1000) % 60
+    ),
+  };
+};
+
+const sombraTexto = {
+  textShadow: `
+    0 2px 3px rgba(0, 0, 0, 0.95),
+    0 5px 16px rgba(0, 0, 0, 0.8),
+    0 10px 35px rgba(0, 0, 0, 0.55)
+  `,
+};
+
+const sombraTextoSuave = {
+  textShadow: `
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 4px 12px rgba(0, 0, 0, 0.8)
+  `,
+};
+
+const Contador = () => {
+  const [tiempo, setTiempo] = useState(
+    obtenerTiempoRestante()
+  );
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setTiempo(obtenerTiempoRestante());
+    }, 1000);
+
+    return () => clearInterval(intervalo);
+  }, []);
+
+  const datos = [
+    {
+      valor: tiempo.dias,
+      etiqueta: "Días",
+    },
+    {
+      valor: tiempo.horas,
+      etiqueta: "Horas",
+    },
+    {
+      valor: tiempo.minutos,
+      etiqueta: "Minutos",
+    },
+    {
+      valor: tiempo.segundos,
+      etiqueta: "Segundos",
+    },
+  ];
+
+  return (
+    <div className="grid w-full grid-cols-4">
+      {datos.map((dato, index) => (
+        <div
+          key={dato.etiqueta}
+          className={`relative flex flex-col items-center px-1 sm:px-4 ${
+            index !== datos.length - 1
+              ? "after:absolute after:right-0 after:top-1/2 after:h-8 after:w-px after:-translate-y-1/2 after:bg-white/55 md:after:h-10"
+              : ""
+          }`}
+        >
+          <span
+            className="font-serif text-2xl leading-none text-white sm:text-3xl md:text-4xl lg:text-[2.7rem] xl:text-5xl"
+            style={sombraTexto}
+          >
+            {String(dato.valor).padStart(2, "0")}
+          </span>
+
+          <span
+            className="mt-2 text-[6px] uppercase tracking-[0.2em] text-white sm:text-[8px] sm:tracking-[0.32em] lg:text-[9px]"
+            style={sombraTextoSuave}
+          >
+            {dato.etiqueta}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export default function Portada() {
   const audioRef = useRef(null);
 
-  const [mostrarModal, setMostrarModal] = useState(true);
-  const [mostrarContenido, setMostrarContenido] = useState(false);
+  const [mostrarModal, setMostrarModal] =
+    useState(true);
+
+  const [mostrarContenido, setMostrarContenido] =
+    useState(false);
+
+  const [audioSilenciado, setAudioSilenciado] =
+    useState(false);
+
+  /*
+   * AJUSTE DE LA FOTOGRAFÍA
+   *
+   * Puedes mover la imagen por separado
+   * en celular y computadora.
+   */
+  const posicionImagen = {
+    movil: "center 20%",
+    escritorio: "center 32%",
+  };
 
   const iniciarExperiencia = async (conSonido) => {
     if (audioRef.current) {
-      audioRef.current.muted = !conSonido;
       audioRef.current.volume = 0.45;
+      audioRef.current.muted = !conSonido;
+
+      setAudioSilenciado(!conSonido);
 
       try {
         await audioRef.current.play();
       } catch (error) {
-        console.warn("No fue posible reproducir el audio:", error);
+        console.warn(
+          "No fue posible reproducir el audio:",
+          error
+        );
       }
     }
 
     setMostrarModal(false);
-    setMostrarContenido(true);
+
+    setTimeout(() => {
+      setMostrarContenido(true);
+    }, 250);
+  };
+
+  const alternarSonido = async () => {
+    if (!audioRef.current) return;
+
+    const nuevoEstado = !audioSilenciado;
+
+    audioRef.current.muted = nuevoEstado;
+    setAudioSilenciado(nuevoEstado);
+
+    if (!nuevoEstado && audioRef.current.paused) {
+      try {
+        await audioRef.current.play();
+      } catch (error) {
+        console.warn(
+          "No fue posible reanudar el audio:",
+          error
+        );
+      }
+    }
   };
 
   const bajarContenido = () => {
@@ -39,269 +190,321 @@ export default function Portada() {
   };
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#F8F5F0] text-[#433A34]">
+    <section className="relative  min-h-[100svh] w-full overflow-hidden bg-black">
       {/* AUDIO */}
       <audio ref={audioRef} loop preload="auto">
-        <source src="/TylerShaw.mp3" type="audio/mpeg" />
+        <source
+          src="/musica.mp3"
+          type="audio/mpeg"
+        />
       </audio>
 
-      {/* FONDO GENERAL */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(145deg,#FBF9F5_0%,#F4EEE6_45%,#EDE3D7_100%)]" />
+      {/* FOTOGRAFÍA PARA CELULAR */}
+      <motion.img
+        src="/portada02.jpg"
+        alt="Fotografía de Georgina y Luis"
+        className="absolute inset-0 h-full w-full object-cover md:hidden"
+        style={{
+          objectPosition: posicionImagen.movil,
+        }}
+        initial={{
+          opacity: 0,
+          scale: 1.05,
+        }}
+        animate={
+          mostrarContenido
+            ? {
+                opacity: 1,
+                scale: 1,
+              }
+            : {
+                opacity: 0,
+                scale: 1.05,
+              }
+        }
+        transition={{
+          duration: 1.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      />
 
-        {/* Luz suave */}
-        <div className="absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-white/60 blur-3xl" />
+      {/* FOTOGRAFÍA PARA TABLET Y MONITOR */}
+      <motion.img
+        src="/portada02.jpg"
+        alt="Fotografía de Georgina y Luis"
+        className="absolute inset-0 hidden h-full w-full object-contain md:block bg-[#8E9880]"
+        style={{
+          objectPosition: posicionImagen.escritorio,
+        }}
+        initial={{
+          opacity: 0,
+          scale: 1.04,
+        }}
+        animate={
+          mostrarContenido
+            ? {
+                opacity: 1,
+                scale: 1,
+              }
+            : {
+                opacity: 0,
+                scale: 1.04,
+              }
+        }
+        transition={{
+          duration: 1.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      />
 
-        <div className="absolute -bottom-40 -left-32 h-[460px] w-[460px] rounded-full bg-[#C7A46A]/10 blur-3xl" />
-
-        {/* Textura sutil */}
-        <div
-          className="absolute inset-0 opacity-[0.055] mix-blend-multiply"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E\")",
-          }}
-        />
-      </div>
-
-      {/* MARCO EXTERIOR */}
-      <div className="pointer-events-none absolute inset-3 z-20 border border-[#B89B5E]/25 sm:inset-5 md:inset-7" />
-
-      <div className="pointer-events-none absolute inset-[18px] z-20 border border-white/60 sm:inset-7 md:inset-9" />
-
-      {/* CONTENIDO PRINCIPAL */}
-      <motion.div
-        className="relative z-10 grid min-h-screen grid-cols-1 md:grid-cols-[1.03fr_0.97fr]"
-        initial={{ opacity: 0 }}
-        animate={mostrarContenido ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 1.3, ease: "easeOut" }}
+      {/* CONTROL DE AUDIO */}
+      <motion.button
+        type="button"
+        onClick={alternarSonido}
+        aria-label={
+          audioSilenciado
+            ? "Activar sonido"
+            : "Silenciar música"
+        }
+        className="absolute right-5 top-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/75 bg-black/10 text-white shadow-[0_5px_20px_rgba(0,0,0,0.55)] backdrop-blur-[3px] transition duration-300 hover:scale-105 hover:bg-black/20 sm:right-8 sm:top-8 lg:right-10 lg:top-10"
+        initial={{
+          opacity: 0,
+          y: -15,
+        }}
+        animate={
+          mostrarContenido
+            ? {
+                opacity: 1,
+                y: 0,
+              }
+            : {
+                opacity: 0,
+                y: -15,
+              }
+        }
+        transition={{
+          duration: 0.8,
+          delay: 0.8,
+        }}
       >
-        {/* FOTOGRAFÍA */}
-        <motion.div
-          className="relative order-1 min-h-[58vh] md:min-h-screen"
-          initial={{ opacity: 0, scale: 1.035 }}
-          animate={
-            mostrarContenido
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0, scale: 1.035 }
-          }
-          transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img
-            src="/prueba-03.jpg"
-            alt="María y Jonathan"
-            className="absolute inset-0 h-full w-full object-cover object-top"
-          />
+        {audioSilenciado ? (
+          <VolumeX size={18} strokeWidth={1.5} />
+        ) : (
+          <Volume2 size={18} strokeWidth={1.5} />
+        )}
+      </motion.button>
 
-          {/* Tratamiento editorial */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#433A34]/20 via-transparent to-white/5" />
+      {/* CONTENIDO INFERIOR CENTRADO */}
+      <motion.div
+        className="absolute inset-x-0 bottom-4 z-20 flex justify-center px-5 pb-[env(safe-area-inset-bottom)] sm:bottom-7 md:bottom-8 lg:bottom-10 xl:bottom-12 2xl:bottom-16"
+        initial={{
+          opacity: 0,
+          y: 40,
+        }}
+        animate={
+          mostrarContenido
+            ? {
+                opacity: 1,
+                y: 0,
+              }
+            : {
+                opacity: 0,
+                y: 40,
+              }
+        }
+        transition={{
+          duration: 1.2,
+          delay: 0.45,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <div className="relative flex w-full max-w-2xl flex-col items-center text-center text-white xl:max-w-3xl 2xl:max-w-4xl">
+          {/* SOMBRA LOCALIZADA DETRÁS DEL TEXTO */}
+          <div className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 rounded-[50%] bg-black/25 blur-3xl sm:-inset-x-16 sm:-inset-y-8 md:bg-black/30 lg:-inset-x-24 lg:-inset-y-10" />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#F8F5F0]/10 md:to-[#F8F5F0]/35" />
-
-          {/* Etiqueta superior */}
-          <motion.div
-            className="absolute left-7 top-7 flex items-center gap-3 md:left-12 md:top-12"
-            initial={{ opacity: 0, x: -20 }}
-            animate={mostrarContenido ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.9, delay: 0.6 }}
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white backdrop-blur-md">
-              <Music2 size={16} strokeWidth={1.5} />
-            </div>
-
-            <p className="text-[9px] uppercase tracking-[0.38em] text-white drop-shadow-md">
-              Nuestra historia
-            </p>
-          </motion.div>
-
-          {/* Monograma */}
-          <motion.div
-            className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 md:bottom-12"
-            initial={{ opacity: 0, y: 25, scale: 0.9 }}
+          {/* TEXTO SUPERIOR */}
+          <motion.p
+            className="text-[7px] uppercase tracking-[0.42em] text-white sm:text-[9px] sm:tracking-[0.5em] lg:text-[10px]"
+            style={sombraTextoSuave}
+            initial={{
+              opacity: 0,
+              y: 15,
+            }}
             animate={
               mostrarContenido
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 25, scale: 0.9 }
+                ? {
+                    opacity: 1,
+                    y: 0,
+                  }
+                : {}
             }
-            transition={{ duration: 1, delay: 1 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.7,
+            }}
           >
-            <div className="relative flex h-[82px] w-[82px] items-center justify-center rounded-full border border-[#C7A46A]/70 bg-[#F8F5F0]/90 shadow-[0_14px_45px_rgba(67,58,52,0.2)] backdrop-blur-md md:h-24 md:w-24">
-              <div className="absolute inset-[5px] rounded-full border border-[#C7A46A]/30" />
+            Nos casamos
+          </motion.p>
 
-              <span className="font-serif text-2xl tracking-[0.08em] text-[#6D5E52] md:text-3xl">
-                M<span className="mx-1 text-[#C7A46A]">&</span>J
-              </span>
-            </div>
-          </motion.div>
-        </motion.div>
+          {/* NOMBRES */}
+          <motion.h1
+            className="mt-3 text-center font-serif text-[3.2rem] font-normal leading-[0.82] tracking-[-0.045em] text-white sm:text-[2.5rem] md:text-[3.7rem] lg:text-[4rem] xl:text-[5rem] 2xl:text-[5rem]"
+            style={sombraTexto}
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            animate={
+              mostrarContenido
+                ? {
+                    opacity: 1,
+                    y: 0,
+                  }
+                : {}
+            }
+            transition={{
+              duration: 1,
+              delay: 0.8,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            Georgina
 
-        {/* INFORMACIÓN */}
-        <div className="relative order-2 flex min-h-[64vh] items-center justify-center px-7 py-20 text-center md:min-h-screen md:px-12 lg:px-16 xl:px-20">
-          {/* Adorno superior */}
+            <span className="mx-2 inline-block font-cursiveDancing text-[2.6rem] font-normal tracking-normal sm:mx-3 sm:text-[3.7rem] md:text-[4.5rem] lg:text-[5rem] xl:text-[5.6rem] 2xl:text-[6.2rem]">
+              &
+            </span>
+
+            Luis
+          </motion.h1>
+
+          {/* FECHA */}
           <motion.div
-            className="absolute right-8 top-10 hidden text-[#B89B5E]/35 md:block"
-            initial={{ opacity: 0 }}
-            animate={mostrarContenido ? { opacity: 1 } : {}}
-            transition={{ duration: 1.2, delay: 0.7 }}
+            className="mt-4 flex items-center justify-center gap-3 text-white sm:mt-5 sm:gap-5 lg:mt-6"
+            style={sombraTextoSuave}
+            initial={{
+              opacity: 0,
+              y: 16,
+            }}
+            animate={
+              mostrarContenido
+                ? {
+                    opacity: 1,
+                    y: 0,
+                  }
+                : {}
+            }
+            transition={{
+              duration: 0.9,
+              delay: 1,
+            }}
           >
-            <svg
-              width="135"
-              height="170"
-              viewBox="0 0 135 170"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M122 5C78 31 48 67 24 124M95 27C95 48 84 61 66 67M69 51C52 44 41 48 34 64M67 78C82 82 93 93 96 110M46 93C29 87 18 94 12 110M35 112C50 120 57 135 56 153"
-                stroke="currentColor"
-                strokeWidth="1"
-              />
-            </svg>
+            <span className="font-serif text-sm tracking-[0.16em] sm:text-base lg:text-lg">
+              29
+            </span>
+
+            <span className="h-4 w-px bg-white/80 lg:h-5" />
+
+            <span className="font-serif text-sm uppercase tracking-[0.2em] sm:text-base lg:text-lg">
+              Agosto
+            </span>
+
+            <span className="h-4 w-px bg-white/80 lg:h-5" />
+
+            <span className="font-serif text-sm tracking-[0.16em] sm:text-base lg:text-lg">
+              2026
+            </span>
           </motion.div>
 
-          <div className="relative mx-auto flex w-full max-w-xl flex-col items-center">
-            {/* Encabezado */}
-            <motion.div
-              className="flex items-center gap-4"
-              initial={{ opacity: 0, y: 18 }}
-              animate={mostrarContenido ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.3 }}
+          {/* SEPARADOR */}
+          <motion.div
+            className="mt-4 flex items-center justify-center gap-3 sm:mt-5 lg:mt-6"
+            initial={{
+              opacity: 0,
+              scaleX: 0.5,
+            }}
+            animate={
+              mostrarContenido
+                ? {
+                    opacity: 1,
+                    scaleX: 1,
+                  }
+                : {}
+            }
+            transition={{
+              duration: 0.9,
+              delay: 1.1,
+            }}
+          >
+            <span className="h-px w-10 bg-white/75 sm:w-16 lg:w-20" />
+
+            <span className="h-1.5 w-1.5 rotate-45 border border-white/90" />
+
+            <span className="h-px w-10 bg-white/75 sm:w-16 lg:w-20" />
+          </motion.div>
+
+          {/* CONTADOR */}
+          <motion.div
+            className="mt-4 w-full max-w-md sm:mt-5 lg:mt-6 lg:max-w-lg xl:max-w-xl"
+            initial={{
+              opacity: 0,
+              y: 18,
+            }}
+            animate={
+              mostrarContenido
+                ? {
+                    opacity: 1,
+                    y: 0,
+                  }
+                : {}
+            }
+            transition={{
+              duration: 0.9,
+              delay: 1.2,
+            }}
+          >
+            <p
+              className="mb-3 text-[7px] uppercase tracking-[0.4em] text-white sm:text-[8px] lg:text-[9px]"
+              style={sombraTextoSuave}
             >
-              <span className="h-px w-8 bg-[#B89B5E]/60 sm:w-14" />
+              Faltan
+            </p>
 
-              <Sparkles
-                size={13}
-                strokeWidth={1.3}
-                className="text-[#B89B5E]"
-              />
+            <Contador />
+          </motion.div>
 
-              <span className="h-px w-8 bg-[#B89B5E]/60 sm:w-14" />
-            </motion.div>
-
-            <motion.p
-              className="mt-5 text-[9px] uppercase tracking-[0.5em] text-[#8F7D68] sm:text-[10px]"
-              initial={{ opacity: 0, y: 18 }}
-              animate={mostrarContenido ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.4 }}
-            >
-              Con amor, te invitamos a celebrar
-            </motion.p>
-
-            {/* Nombres */}
-            <motion.h1
-              className="mt-9 font-serif text-[4.2rem] font-normal leading-[0.78] tracking-[-0.055em] text-[#3F352E] sm:text-[5.4rem] md:text-[5rem] lg:text-[6.2rem] xl:text-[7rem]"
-              initial={{ opacity: 0, y: 30 }}
-              animate={mostrarContenido ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 1.15,
-                delay: 0.5,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              María
-
-              <span className="my-3 block font-cursiveDancing text-[3.2rem] font-normal leading-none text-[#B89B5E] sm:text-[4rem] lg:text-[4.7rem]">
-                &
-              </span>
-
-              Jonathan
-            </motion.h1>
-
-            {/* Se casan */}
-            <motion.div
-              className="mt-10 flex w-full items-center justify-center gap-5"
-              initial={{ opacity: 0, scaleX: 0.75 }}
-              animate={
-                mostrarContenido
-                  ? { opacity: 1, scaleX: 1 }
-                  : { opacity: 0, scaleX: 0.75 }
-              }
-              transition={{ duration: 1, delay: 0.75 }}
-            >
-              <span className="h-px max-w-[90px] flex-1 bg-gradient-to-r from-transparent to-[#B89B5E]" />
-
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#6D5E52]">
-                Nos casamos
-              </p>
-
-              <span className="h-px max-w-[90px] flex-1 bg-gradient-to-l from-transparent to-[#B89B5E]" />
-            </motion.div>
-
-            {/* Fecha */}
-            <motion.div
-              className="mt-7 flex items-center justify-center gap-4 sm:gap-6"
-              initial={{ opacity: 0, y: 18 }}
-              animate={mostrarContenido ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.9 }}
-            >
-              <span className="font-serif text-lg tracking-[0.18em] text-[#433A34] sm:text-xl">
-                11
-              </span>
-
-              <span className="h-7 w-px bg-[#C7A46A]/55" />
-
-              <span className="font-serif text-lg uppercase tracking-[0.28em] text-[#433A34] sm:text-xl">
-                Junio
-              </span>
-
-              <span className="h-7 w-px bg-[#C7A46A]/55" />
-
-              <span className="font-serif text-lg tracking-[0.18em] text-[#433A34] sm:text-xl">
-                2027
-              </span>
-            </motion.div>
-
-            {/* Frase */}
-            <motion.p
-              className="mt-8 max-w-sm font-serif text-base italic leading-relaxed text-[#7B6A5C] sm:text-lg"
-              initial={{ opacity: 0 }}
-              animate={mostrarContenido ? { opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 1 }}
-            >
-              “Hay historias que Dios escribe con el corazón.”
-            </motion.p>
-
-            {/* Cuenta regresiva */}
-            <motion.div
-              className="mt-9 w-full rounded-[28px] border border-[#C7A46A]/25 bg-white/30 px-3 py-5 shadow-[0_18px_55px_rgba(67,58,52,0.08)] backdrop-blur-sm sm:px-6 md:mt-11"
-              initial={{ opacity: 0, y: 25 }}
-              animate={mostrarContenido ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 1.1 }}
-            >
-              <p className="mb-4 text-[9px] uppercase tracking-[0.42em] text-[#9E8E7B]">
-                Faltan
-              </p>
-
-              <Countdown targetDate="2027-06-11T00:00:00" />
-            </motion.div>
-
-            {/* Botón bajar */}
-            <motion.button
-              type="button"
-              onClick={bajarContenido}
-              aria-label="Continuar hacia la invitación"
-              className="mt-9 flex h-11 w-11 items-center justify-center rounded-full border border-[#B89B5E]/50 text-[#8F7D68] transition duration-300 hover:-translate-y-1 hover:border-[#B89B5E] hover:bg-[#B89B5E] hover:text-white"
-              initial={{ opacity: 0 }}
-              animate={
-                mostrarContenido
-                  ? {
-                      opacity: 1,
-                      y: [0, 5, 0],
-                    }
-                  : { opacity: 0 }
-              }
-              transition={{
-                opacity: { duration: 0.8, delay: 1.25 },
-                y: {
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                },
-              }}
-            >
-              <ChevronDown size={18} strokeWidth={1.5} />
-            </motion.button>
-          </div>
+          {/* FLECHA */}
+          <motion.button
+            type="button"
+            onClick={bajarContenido}
+            aria-label="Continuar hacia la invitación"
+            className="mt-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-black/10 text-white shadow-[0_5px_18px_rgba(0,0,0,0.6)] backdrop-blur-[2px] transition duration-300 hover:scale-105 hover:bg-black/25 sm:mt-6 lg:mt-7 lg:h-11 lg:w-11"
+            initial={{
+              opacity: 0,
+            }}
+            animate={
+              mostrarContenido
+                ? {
+                    opacity: 1,
+                    y: [0, 5, 0],
+                  }
+                : {
+                    opacity: 0,
+                  }
+            }
+            transition={{
+              opacity: {
+                duration: 0.8,
+                delay: 1.35,
+              },
+              y: {
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
+            }}
+          >
+            <ChevronDown size={17} strokeWidth={1.5} />
+          </motion.button>
         </div>
       </motion.div>
 
@@ -309,61 +512,74 @@ export default function Portada() {
       <AnimatePresence>
         {mostrarModal && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#433A34]/45 px-5 backdrop-blur-[10px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-5 backdrop-blur-md"
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+            }}
+            transition={{
+              duration: 0.4,
+            }}
           >
             <motion.div
-              className="relative w-full max-w-[390px] overflow-hidden border border-[#C7A46A]/40 bg-[#F8F5F0] px-7 py-9 text-center shadow-[0_30px_100px_rgba(38,30,25,0.3)] sm:px-9"
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.97 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-[390px] overflow-hidden bg-[#F8F6F2] px-7 py-10 text-center shadow-[0_30px_100px_rgba(0,0,0,0.4)] sm:px-10"
+              initial={{
+                opacity: 0,
+                y: 30,
+                scale: 0.96,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                y: 20,
+                scale: 0.97,
+              }}
+              transition={{
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              {/* Marco interior */}
-              <div className="pointer-events-none absolute inset-2 border border-[#B89B5E]/15" />
-
-              {/* Brillo superior */}
-              <div className="absolute left-1/2 top-0 h-px w-32 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B89B5E] to-transparent" />
+              {/* MARCO INTERIOR */}
+              <div className="pointer-events-none absolute inset-2 border border-[#4D4A47]/15" />
 
               <div className="relative">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#B89B5E]/45 bg-[#F3EEE6] shadow-sm">
-                  <Music2
-                    size={21}
-                    strokeWidth={1.4}
-                    className="text-[#B89B5E]"
-                  />
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#4D4A47]/25 text-[#4D4A47]">
+                  <Music2 size={21} strokeWidth={1.4} />
                 </div>
 
-                <p className="mt-6 text-[9px] uppercase tracking-[0.45em] text-[#9E8E7B]">
+                <p className="mt-6 text-[8px] uppercase tracking-[0.45em] text-[#77716C]">
                   Bienvenidos
                 </p>
 
-                <h2 className="mt-3 font-serif text-[1.7rem] font-normal leading-tight text-[#3F352E]">
-                  Una experiencia
-                  <span className="block italic text-[#8F7D68]">
-                    acompañada de música
-                  </span>
+                <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-[#373431]">
+                  Nuestra invitación
                 </h2>
 
-                <div className="mx-auto mt-5 h-px w-16 bg-[#C7A46A]/60" />
-
-                <p className="mx-auto mt-5 max-w-[270px] text-sm leading-6 text-[#6D5E52]">
-                  Elige cómo deseas disfrutar esta invitación.
+                <p className="mx-auto mt-5 max-w-[270px] text-sm leading-6 text-[#6C6762]">
+                  Elige cómo deseas disfrutar esta
+                  experiencia.
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3">
                   <button
                     type="button"
-                    onClick={() => iniciarExperiencia(true)}
-                    className="group flex w-full items-center justify-center gap-3 bg-[#8F7D68] px-5 py-3.5 text-[10px] uppercase tracking-[0.24em] text-white shadow-[0_10px_25px_rgba(109,94,82,0.18)] transition duration-300 hover:bg-[#756453]"
+                    onClick={() =>
+                      iniciarExperiencia(true)
+                    }
+                    className="group flex w-full items-center justify-center gap-3 bg-[#3F3B37] px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-white transition duration-300 hover:bg-black"
                   >
                     <Volume2
                       size={15}
                       strokeWidth={1.5}
-                      className="transition group-hover:scale-110"
                     />
 
                     Activar sonido
@@ -371,21 +587,22 @@ export default function Portada() {
 
                   <button
                     type="button"
-                    onClick={() => iniciarExperiencia(false)}
-                    className="group flex w-full items-center justify-center gap-3 border border-[#B8A999]/70 px-5 py-3.5 text-[10px] uppercase tracking-[0.24em] text-[#6D5E52] transition duration-300 hover:bg-[#EFE6DA]"
+                    onClick={() =>
+                      iniciarExperiencia(false)
+                    }
+                    className="group flex w-full items-center justify-center gap-3 border border-[#4D4A47]/35 px-5 py-4 text-[9px] uppercase tracking-[0.25em] text-[#4D4A47] transition duration-300 hover:bg-[#EDE9E3]"
                   >
                     <VolumeX
                       size={15}
                       strokeWidth={1.5}
-                      className="transition group-hover:scale-110"
                     />
 
                     Continuar en silencio
                   </button>
                 </div>
 
-                <p className="mt-6 font-serif text-xs italic text-[#9E8E7B]">
-                  María & Jonathan
+                <p className="mt-6 font-serif text-sm italic text-[#68625D]">
+                  Georgina & Luis
                 </p>
               </div>
             </motion.div>
