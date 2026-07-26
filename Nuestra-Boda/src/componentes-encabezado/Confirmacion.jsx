@@ -26,7 +26,7 @@ const API_URL =
 // Número de WhatsApp con código de país.
 // México: 52 + número a 10 dígitos.
 // No agregues espacios, guiones ni símbolo +.
-const WHATSAPP_NUMBER = "521234567890";
+const WHATSAPP_NUMBER = "525618355950";
 
 /* =========================================================
    ANIMACIONES
