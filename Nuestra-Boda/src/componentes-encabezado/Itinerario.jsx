@@ -8,21 +8,12 @@ import {
   UtensilsCrossed,
   Music2,
   Clock3,
+  MoonStar,
 } from "lucide-react";
 
 const eventos = [
   {
-    time: "18:00",
-    period: "HRS",
-    title: "Ceremonia",
-    description:
-      "Ceremonia civil acompañados de nuestras familias y seres queridos.",
-    icon: Gem,
-    background: "#EEF1EA",
-    accent: "#8B947C",
-  },
-  {
-    time: "19:30",
+    time: "17:30",
     period: "HRS",
     title: "Recepción",
     description:
@@ -32,7 +23,17 @@ const eventos = [
     accent: "#8971A1",
   },
   {
-    time: "21:00",
+    time: "18:10",
+    period: "HRS",
+    title: "Ceremonia",
+    description:
+      "Ceremonia civil acompañados de nuestras familias y seres queridos.",
+    icon: Gem,
+    background: "#EEF1EA",
+    accent: "#8B947C",
+  },
+  {
+    time: "19:40",
     period: "HRS",
     title: "Cena",
     description:
@@ -41,8 +42,18 @@ const eventos = [
     background: "#F6F3EE",
     accent: "#8B947C",
   },
+{
+  time: "20:00",
+  period: "HRS",
+  title: "Brindis",
+  description:
+    "Levantemos nuestras copas para celebrar el amor de una nueva historia juntos.",
+  icon: Wine,
+  background: "#EDE7F0",
+  accent: "#8971A1",
+},
   {
-    time: "23:00",
+    time: "20:45",
     period: "HRS",
     title: "Fiesta",
     description:
@@ -51,6 +62,16 @@ const eventos = [
     background: "#EDE7F0",
     accent: "#8971A1",
   },
+{
+  time: "01:40",
+  period: "HRS",
+  title: "Fin de la celebración",
+  description:
+    "Gracias por acompañarnos en este día tan especial. Esperamos que hayas disfrutado cada momento y te lleves un hermoso recuerdo de nuestra boda.",
+   icon: MoonStar,
+  background: "#EDE7F0",
+  accent: "#8971A1",
+},
 ];
 
 const contenedor = {
