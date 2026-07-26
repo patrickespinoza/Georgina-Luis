@@ -186,53 +186,71 @@ export default function Preguntas() {
 };
 
   const obtenerRanking = async () => {
-    try {
-      const response = await fetch(API_URL);
+  try {
+    const urlRanking = `${API_URL}?accion=ranking&t=${Date.now()}`;
 
-      if (!response.ok) {
-        throw new Error(
-          "No fue posible obtener el ranking."
-        );
-      }
+    const response = await fetch(urlRanking, {
+      method: "GET",
+      cache: "no-store",
+    });
 
-      const data = await response.json();
+    if (!response.ok) {
+      throw new Error(
+        `No fue posible obtener el ranking. Código: ${response.status}`
+      );
+    }
 
-      const rankingOrdenado = Array.isArray(data)
-        ? [...data]
-            .map((participante) => ({
-              ...participante,
-              score: Number(participante.score) || 0,
-            }))
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 3)
-        : [];
+    const data = await response.json();
 
-      setRanking(rankingOrdenado);
-    } catch (error) {
+    console.log("Respuesta completa del ranking:", data);
+
+    if (!Array.isArray(data)) {
       console.error(
-        "Error obteniendo el ranking:",
-        error
+        "El servidor no devolvió un arreglo de participantes:",
+        data
       );
 
       setRanking([]);
+      return;
     }
-  };
+
+    const rankingOrdenado = data
+      .map((participante) => ({
+        nombre: participante.nombre || "Invitado",
+        score: Number(participante.score) || 0,
+      }))
+      .filter((participante) => participante.nombre)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+
+    console.log("Ranking procesado:", rankingOrdenado);
+
+    setRanking(rankingOrdenado);
+  } catch (error) {
+    console.error("Error obteniendo el ranking:", error);
+    setRanking([]);
+  }
+};
 
   const finalizarJuego = async (resultadoFinal) => {
-    setScore(resultadoFinal);
-    setTerminado(true);
-    setShowConfetti(true);
+  setScore(resultadoFinal);
+  setTerminado(true);
+  setShowConfetti(true);
 
-    await enviarResultado(resultadoFinal);
+  await enviarResultado(resultadoFinal);
 
-    window.setTimeout(() => {
-      obtenerRanking();
-    }, 1400);
+  window.setTimeout(() => {
+    obtenerRanking();
+  }, 1800);
 
-    window.setTimeout(() => {
-      setShowConfetti(false);
-    }, 6000);
-  };
+  window.setTimeout(() => {
+    obtenerRanking();
+  }, 3500);
+
+  window.setTimeout(() => {
+    setShowConfetti(false);
+  }, 6000);
+};
 
   const manejarRespuesta = (index) => {
     if (respuestaBloqueadaRef.current) return;
