@@ -36,7 +36,7 @@ const preguntas = [
       "2 años",
       "4 años",
       "8 años",
-      "6 años",
+      "7 años",
       "10 años",
     ],
     correcta: 3,

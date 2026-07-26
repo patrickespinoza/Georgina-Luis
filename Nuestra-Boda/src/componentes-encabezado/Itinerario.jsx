@@ -13,7 +13,7 @@ import {
 
 const eventos = [
   {
-    time: "17:30",
+    time: "17:00",
     period: "HRS",
     title: "Recepción",
     description:
@@ -23,17 +23,17 @@ const eventos = [
     accent: "#8971A1",
   },
   {
-    time: "18:10",
+    time: "17:30",
     period: "HRS",
     title: "Ceremonia",
     description:
-      "Ceremonia civil acompañados de nuestras familias y seres queridos.",
+      "Ceremonia religiosa acompañados de nuestras familias y seres queridos.",
     icon: Gem,
     background: "#EEF1EA",
     accent: "#8B947C",
   },
   {
-    time: "19:40",
+    time: "18:40",
     period: "HRS",
     title: "Cena",
     description:
@@ -43,7 +43,7 @@ const eventos = [
   accent: "#8971A1",
   },
 {
-  time: "20:00",
+  time: "19:40",
   period: "HRS",
   title: "Brindis",
   description:
@@ -53,7 +53,7 @@ const eventos = [
     accent: "#8B947C",
 },
   {
-    time: "20:45",
+    time: "20:00",
     period: "HRS",
     title: "Fiesta",
     description:
@@ -63,7 +63,7 @@ const eventos = [
   accent: "#8971A1",
   },
 {
-  time: "01:40",
+  time: "01:10",
   period: "HRS",
   title: "Fin de la celebración",
   description:

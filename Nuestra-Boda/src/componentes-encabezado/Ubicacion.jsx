@@ -280,7 +280,7 @@ export default function DireccionEvento() {
 
                   <div className="mt-3 flex items-baseline gap-3">
                     <p className="font-serif text-4xl text-[#8D78A3] sm:text-5xl">
-                      17:30
+                      17:00
                     </p>
 
                     <span className="text-[9px] uppercase tracking-[0.3em] text-[#8E9880]">
