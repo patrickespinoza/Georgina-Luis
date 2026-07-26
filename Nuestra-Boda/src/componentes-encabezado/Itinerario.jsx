@@ -39,8 +39,8 @@ const eventos = [
     description:
       "Banquete preparado especialmente para celebrar este gran día.",
     icon: UtensilsCrossed,
-    background: "#F6F3EE",
-    accent: "#8B947C",
+    background: "#EDE7F0",
+  accent: "#8971A1",
   },
 {
   time: "20:00",
@@ -49,8 +49,8 @@ const eventos = [
   description:
     "Levantemos nuestras copas para celebrar el amor de una nueva historia juntos.",
   icon: Wine,
-  background: "#EDE7F0",
-  accent: "#8971A1",
+  background: "#EEF1EA",
+    accent: "#8B947C",
 },
   {
     time: "20:45",
@@ -59,8 +59,8 @@ const eventos = [
     description:
       "Música, baile y una noche llena de recuerdos inolvidables.",
     icon: Music2,
-    background: "#EDE7F0",
-    accent: "#8971A1",
+     background: "#EDE7F0",
+  accent: "#8971A1",
   },
 {
   time: "01:40",
@@ -69,8 +69,8 @@ const eventos = [
   description:
     "Gracias por acompañarnos en este día tan especial. Esperamos que hayas disfrutado cada momento y te lleves un hermoso recuerdo de nuestra boda.",
    icon: MoonStar,
-  background: "#EDE7F0",
-  accent: "#8971A1",
+  background: "#EEF1EA",
+    accent: "#8B947C",
 },
 ];
 
