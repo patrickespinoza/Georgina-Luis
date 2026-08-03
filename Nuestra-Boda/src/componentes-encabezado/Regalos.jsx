@@ -62,7 +62,7 @@ const DATOS_REGALOS = {
 
   bbva: {
     banco: "BBVA",
-    titular: "Georgina Stivaleit Guerrero",
+    titular: "Georgina Stivaleit Guerrero Guevara",
     clabe: "012180015353785962",
   },
 };
